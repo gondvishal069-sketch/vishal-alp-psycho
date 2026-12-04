@@ -320,6 +320,20 @@ SolH: दूसरा R, चौथा I = RI</pre>
 <div class="card hide" data-p2="pub">
 <h2>Sabke liye publish</h2>
 <p id="pubInfo"></p>
+<div id="ghBox" style="background:var(--pri2);border-radius:14px;padding:12px;margin:10px 0">
+<h3 style="font-size:17px">One-tap Publish (GitHub se juda)</h3>
+<p class="small" id="ghState"></p>
+<div id="ghForm">
+<label class="lab" for="ghUser">GitHub username</label><input type="text" id="ghUser" value="gondvishal069-sketch" autocomplete="off">
+<label class="lab" for="ghRepo">Repo ka naam</label><input type="text" id="ghRepo" value="vishal-alp-psycho" autocomplete="off">
+<label class="lab" for="ghTok">Token (github_pat_…)</label><input type="password" id="ghTok" autocomplete="off" placeholder="Yahan token paste karo">
+<div class="row" style="margin-top:10px"><button class="btn" id="ghSave">Token save karo</button></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn red" id="ghPub">Publish — sabke app mein bhejo</button></div>
+<p id="ghMsg" style="margin:8px 0 0"></p>
+<details style="margin-top:6px"><summary class="small">Token hatao / badlo</summary><button class="btn ghost" id="ghForget" style="margin-top:8px">Is phone se token hatao</button></details>
+</div>
+<p class="small"><b>Bina token ke (purana tareeka):</b></p>
 <div class="row"><button class="btn" id="pubDl">data.json download karo</button></div>
 <ol>
 <li>Upar wala button dabao — <b>data.json</b> Downloads mein aayegi.</li>
@@ -670,7 +684,7 @@ $('#aOpts').innerHTML=[0,1,2,3,4].map(k=>`<div class="orow"><input type="radio" 
 function admDraw(){const d=DATA();$('#admState').innerHTML=!pubLoaded?'<b>Ruko:</b> published data load nahi hua — internet on karke dobara kholo.':dirty()?`<b>Draft:</b> ${d.questions.length} sawal, ${d.pdfs.length} PDF — abhi sirf is phone pe. <b>Publish</b> karo.`:`Published: ${d.questions.length} aapke sawal, ${d.pdfs.length} PDF.`;
   $$('#admTabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t2==admTab));$$('#adm [data-p2]').forEach(c=>c.classList.toggle('hide',c.dataset.p2!=admTab));
   if(admTab=='list')$('#lList').innerHTML=(d.questions.map(q=>`<div class="item"><div><p><b>${esc(secById(q.sec).n.en)}</b> · ${esc(q.q.en)}</p><p class="small">Sahi: ${esc(q.o[q.a])}${q.img?' · 🖼':''}</p></div><button class="btn ghost" data-del="${esc(q.id)}">Hatao</button></div>`).join('')+d.pdfs.map(p=>`<div class="item"><div><p><b>PDF</b> · ${esc(p.title)}</p><p class="small">${esc(p.file)}</p></div><button class="btn ghost" data-delp="${esc(p.id)}">Hatao</button></div>`).join(''))||'<p class="small">Abhi kuch nahi.</p>';
-  if(admTab=='pub')$('#pubInfo').innerHTML=`Is file mein: <b>${d.questions.length}</b> sawal, <b>${d.pdfs.length}</b> PDF.${dirty()?'':' (Koi naya badlav nahi.)'}`}
+  if(admTab=='pub'){ghDraw()}if(admTab=='pub')$('#pubInfo').innerHTML=`Is file mein: <b>${d.questions.length}</b> sawal, <b>${d.pdfs.length}</b> PDF.${dirty()?'':' (Koi naya badlav nahi.)'}`}
 $('#admTabs').onclick=e=>{const b=e.target.closest('.chip');if(b){admTab=b.dataset.t2;admDraw()}};
 function route(){if(location.hash=='#admin'){$('#shell').classList.add('hide');$('#adm').classList.remove('hide');admDraw();scrollTo(0,0)}else if(!$('#adm').classList.contains('hide')){$('#adm').classList.add('hide');$('#shell').classList.remove('hide')}}
 addEventListener('hashchange',route);$('#admBack').onclick=()=>{history.replaceState(null,'',location.pathname);route();go('about')};
@@ -696,6 +710,24 @@ $('#bAdd').onclick=()=>{const {out,bad}=parseBulk($('#bTxt').value),m=$('#bMsg')
 $('#fAdd').onclick=()=>{const t=$('#fT').value.trim(),f=$('#fF').value.trim(),m=$('#fMsg');const p=cleanData({pdfs:[{title:t,file:f}]}).pdfs[0];if(!p){m.className='err';m.textContent='Title likho aur file naam .pdf pe khatam ho (bina space), ya https link do.';return}work().pdfs.push(p);saveWork();$('#fT').value='';$('#fF').value='';m.className='okm';m.textContent='PDF save hua ✓ — ab Publish karo.';admDraw()};
 let delArm=null;$('#lList').onclick=e=>{const b=e.target.closest('[data-del],[data-delp]');if(!b)return;if(delArm!==b){if(delArm)delArm.textContent='Hatao';delArm=b;b.textContent='Pakka?';return}delArm=null;if(b.dataset.del)work().questions=WORK.questions.filter(q=>q.id!=b.dataset.del);else work().pdfs=WORK.pdfs.filter(p=>p.id!=b.dataset.delp);saveWork();admDraw()};
 $('#pubDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...DATA(),v:1,updated:new Date().toISOString()})],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove()};
+// ----- one-tap GitHub publish -----
+let GH=LS.get('gh',null);
+function ghDraw(){$('#ghForm').classList.toggle('hide',!!GH);$('#ghPub').disabled=!GH;$('#ghState').innerHTML=GH?`Juda hua: <b>${esc(GH.u)}/${esc(GH.r)}</b>. Sawal jodo aur Publish dabao.`:'Ek baar token daalo — uske baad har baar sirf Publish dabana hai.'}
+$('#ghSave').onclick=()=>{const u=$('#ghUser').value.trim(),r=$('#ghRepo').value.trim(),t=$('#ghTok').value.trim(),m=$('#ghMsg');
+  if(!/^[\w.-]+$/.test(u)||!/^[\w.-]+$/.test(r)){m.className='err';m.textContent='Username / repo ka naam sahi likho.';return}if(t.length<20){m.className='err';m.textContent='Token poora paste karo.';return}
+  GH={u,r,t};LS.set('gh',GH);$('#ghTok').value='';m.className='okm';m.textContent='Token save ho gaya ✓';ghDraw()};
+$('#ghForget').onclick=()=>{GH=null;LS.set('gh',null);$('#ghMsg').textContent='Token hata diya.';ghDraw()};
+const b64=str=>{const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=8192)bin+=String.fromCharCode(...by.subarray(i,i+8192));return btoa(bin)};
+$('#ghPub').onclick=async()=>{if(!GH)return;const m=$('#ghMsg'),btn=$('#ghPub');btn.disabled=true;m.className='small';m.textContent='Bhej rahe hain…';
+  const url=`https://api.github.com/repos/${encodeURIComponent(GH.u)}/${encodeURIComponent(GH.r)}/contents/data.json`,hd={Authorization:'Bearer '+GH.t,Accept:'application/vnd.github+json'};
+  try{let sha;const g=await fetch(url+'?ref=main&t='+Date.now(),{headers:hd,cache:'no-store'});if(g.status==401||g.status==403)throw new Error('token');if(g.ok)sha=(await g.json()).sha;else if(g.status!=404)throw new Error('get'+g.status);
+    const data={...DATA(),v:1,updated:new Date().toISOString()};
+    const p=await fetch(url,{method:'PUT',headers:{...hd,'Content-Type':'application/json'},body:JSON.stringify({message:`Update questions (${data.questions.length} Q, ${data.pdfs.length} PDF)`,content:b64(JSON.stringify(data)),branch:'main',...(sha?{sha}:{})})});
+    if(p.status==401||p.status==403)throw new Error('token');if(!p.ok)throw new Error('put'+p.status);
+    PUB=cleanData(data);LS.set('pub',PUB);WORK=null;LS.set('work',null);refresh();
+    m.className='okm';m.textContent=`Publish ho gaya ✓ ${data.questions.length} sawal, ${data.pdfs.length} PDF — 2–3 minute mein sabke app mein aa jayega.`}
+  catch(e){m.className='err';m.textContent=e.message=='token'?'Token galat hai ya expire ho gaya, ya usme Contents: Read and write permission nahi hai. Naya token banao.':!navigator.onLine?'Internet band hai — on karke dobara dabao.':'Publish nahi hua ('+e.message+'). Thodi der baad dobara try karo.'}
+  finally{btn.disabled=!GH}};
 let rsArm=false;$('#pubReset').onclick=()=>{if(!rsArm){rsArm=true;$('#pubReset').textContent='Pakka? Draft mit jayega';return}rsArm=false;WORK=null;LS.set('work',null);$('#pubReset').textContent='Draft hatao';refresh()};
 
 // ---------- boot ----------
