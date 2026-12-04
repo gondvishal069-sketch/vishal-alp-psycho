@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" translate="no"><head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1546b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALP Psycho">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Vishal ALP Psycho – RRB ALP CBAT Psycho Test Mock Test App (Hindi & English)</title>
+<meta name="description" content="Vishal ALP Psycho – free RRB ALP CBAT psycho test mock test app. Memory, Following Directions, Depth Perception, Concentration and Perceptual Speed tests with real exam timer, easy to tough questions, Hindi & English, solutions and theory.">
+<meta name="keywords" content="Vishal ALP Psycho, ALP psycho test, RRB ALP CBAT mock test, psycho test app, memory test, following directions test, depth perception test, concentration test, perceptual speed test, ALP psycho test Hindi">
+<meta name="author" content="Vishal Gond">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gondvishal069-sketch.github.io/vishal-alp-psycho/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vishal ALP Psycho – RRB ALP CBAT Psycho Mock Test">
+<meta property="og:description" content="5 psycho test batteries with real-exam timer, Hindi & English, unlimited practice and solutions.">
+<meta property="og:url" content="https://gondvishal069-sketch.github.io/vishal-alp-psycho/">
+<meta property="og:image" content="https://gondvishal069-sketch.github.io/vishal-alp-psycho/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vishal ALP Psycho","alternateName":"ALP Psycho Test Mock App","url":"https://gondvishal069-sketch.github.io/vishal-alp-psycho/","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Web","inLanguage":["hi","en"],"description":"RRB ALP CBAT psycho test mock tests: Memory, Following Directions, Depth Perception, Concentration and Perceptual Speed, in Hindi and English.","author":{"@type":"Person","name":"Vishal Gond"},"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a real Android exam app — calm, quick, confident; Hinglish UI, Hindi/English content
+   IDEA: a railway control panel — signal-blue app bar, white cards like test booklets, red "signal" accent for timers
+   PICTURE: the live test screen (figures drawn on white answer-sheet tiles); home is a grid of five battery tiles
+   COLOUR and TYPE: signal blue #1546b8 dominant, white/ice support, signal red #e53935 accent; Archivo headings, Hind body
+   LAYOUT: phone-first single column ≤ 640px, top app bar + bottom navigation, full-screen exam mode */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef2f8,#0d1117);--card:light-dark(#fff,#161b24);--ink:light-dark(#111827,#e8edf5);--mute:light-dark(#5b6475,#9aa5b8);
+--line:light-dark(#d9e0ec,#283041);--pri:#1546b8;--pri2:light-dark(#e6eeff,#18264a);--red:#e53935;--ok:light-dark(#16803c,#4ade80);
+--okbg:light-dark(#e3f6ea,#10301d);--bad:light-dark(#c62828,#ff7a7a);--badbg:light-dark(#fde6e6,#3a1717);--rev:#7c3aed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+:is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.hide{display:none!important}
+.appbar{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px #0003}
+.appbar .logo{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
+.appbar h1{font-size:20px;flex:1}
+.lang{display:flex;background:#ffffff26;border-radius:99px;padding:3px}
+.lang button{min-height:32px;padding:0 12px;border-radius:99px;font-weight:600;font-size:14px;color:#fff}
+.lang button.on{background:#fff;color:var(--pri)}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:60px}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--pri);font-weight:600}
+.nav button.on .pill{background:var(--pri2)}
+.pill{padding:2px 16px;border-radius:99px;display:grid;place-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card h2{font-size:20px}
+.hero{background:linear-gradient(135deg,#1546b8,#0b2e82);color:#fff;border:0;position:relative;overflow:hidden}
+.hero p{opacity:.9;margin:6px 0 12px}
+.hero svg.rail{position:absolute;right:-10px;bottom:-6px;width:160px;opacity:.22}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.w{background:#fff;color:var(--pri)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 130px}
+.grid5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pri2);color:var(--pri)}
+.tile .ic svg{width:24px;height:24px}
+.tile b{font-size:15px;line-height:1.2}.tile small{color:var(--mute);font-size:13px}
+.tile .acts{display:flex;gap:6px;margin-top:auto}
+.tile .acts button{flex:1;min-height:36px;border-radius:10px;font-size:13px;font-weight:600;background:var(--pri);color:#fff}
+.tile .acts button+button{background:var(--pri2);color:var(--pri)}
+.small{font-size:14px;color:var(--mute)}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;background:var(--card);min-height:40px;font-size:15px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{color:var(--bad);font-weight:600;min-height:1.3em;margin:8px 0 0}
+.okm{color:var(--ok);font-weight:600}
+/* exam */
+.xbar{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+.xbar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.xbar .ttl{flex:1;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font:800 18px Archivo,sans-serif;font-variant-numeric:tabular-nums;background:#fff;color:var(--pri);border-radius:10px;padding:4px 10px;white-space:nowrap}
+.timer.low{background:var(--red);color:#fff}
+.xbar .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.prog{height:4px;background:#ffffff40;border-radius:4px;margin:8px auto 0;max-width:640px;overflow:hidden}.prog i{display:block;height:100%;background:#fff}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.qt{font-size:18px;font-weight:600;margin:8px 0 12px;white-space:pre-line}
+.fig{background:#fff;color:#111;border-radius:12px;border:1px solid #d6dbe4;padding:10px;margin:0 0 12px;overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig img{max-width:100%;border-radius:8px}
+.mono{font:700 24px/1.4 ui-monospace,"Roboto Mono",monospace;letter-spacing:2px}
+.ftab{border-collapse:collapse;margin:0 auto;font:600 18px ui-monospace,monospace}
+.ftab td,.ftab th{border:1.5px solid #333;padding:6px 10px;text-align:center;min-width:34px}
+.ftab th{background:#eef2f8;font:600 13px Hind,sans-serif}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card)}
+.opt .bub{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:700 14px Archivo,sans-serif}
+.opt .ot{flex:1}
+.opt .ot svg{width:72px;height:72px;background:#fff;border-radius:8px;border:1px solid #d6dbe4;vertical-align:middle}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}.opt.sel .bub{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.figopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.figopts .opt{flex-direction:column;margin:0;padding:8px;text-align:center}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tools .btn{padding:8px 4px;font-size:14px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:10px}
+.pal button{border:1.5px solid var(--line);border-radius:10px;background:var(--card);font:700 14px Archivo,sans-serif;min-height:40px}
+.pal .a{background:var(--ok);border-color:var(--ok);color:#fff}.pal .v{border-color:var(--bad);color:var(--bad)}
+.pal .m{box-shadow:inset 0 0 0 3px var(--rev)}.pal .cur{outline:3px solid var(--ink);outline-offset:1px}
+.memo{text-align:center}
+.memo .big{font:800 clamp(48px,16vw,72px)/1 Archivo,sans-serif;color:var(--pri)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.mgrid div{background:#fff;color:#111;border:1.5px solid #cfd6e2;border-radius:12px;padding:8px 4px;text-align:center}
+.mgrid .sy{font-size:34px;line-height:1.1}
+.mgrid .nu{font:800 22px Archivo,sans-serif;color:#1546b8}
+.sheet{position:fixed;inset:0;background:#0009;display:grid;place-items:end center;z-index:30;padding:12px}
+.sheet .card{width:100%;max-width:520px}
+.score{font:800 clamp(48px,14vw,68px)/1 Archivo,sans-serif;color:var(--pri)}
+.bars .b{margin-top:10px}.bars .t{display:flex;justify-content:space-between;font-size:14px}
+.bars .tr{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.bars .tr i{display:block;height:100%;background:var(--pri)}
+.bars .tr i.g{background:var(--ok)}.bars .tr i.r{background:var(--red)}
+.rv{border-left:4px solid var(--line);padding:8px 0 8px 12px;margin-top:14px}
+.rv.ok{border-color:var(--ok)}.rv.bad{border-color:var(--bad)}
+.rv p{margin:3px 0}.rv .m{color:var(--mute);font-size:15px}
+.rv .x{white-space:pre-line;font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;margin-top:6px}
+.theory h3{font-size:17px;margin:16px 0 6px}.theory p,.theory li{font-size:16px}.theory ul{padding-left:20px;margin:6px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);margin-left:6px}
+.splash{position:fixed;inset:0;z-index:50;background:#1546b8;display:grid;place-items:center;color:#fff;text-align:center;transition:opacity .35s}
+.splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px #0005}
+.splash h1{font-size:26px;margin-top:14px}
+.item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.item p{margin:0}.item .btn{flex:none;min-height:38px;padding:6px 12px}
+pre.fmt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:10px;font-size:13px;white-space:pre-wrap}
+.orow{display:flex;gap:10px;align-items:center;margin-top:8px}.orow input[type=radio]{width:26px;height:26px;flex:none;accent-color:var(--pri)}
+@media(max-width:380px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<noscript><p>Vishal ALP Psycho is a free RRB ALP CBAT psycho test mock test app with Memory, Following Directions, Depth Perception, Concentration and Perceptual Speed tests in Hindi and English. Please enable JavaScript.</p></noscript>
+
+<div class="splash" id="splash"><div><img src="icon-192.png" alt=""><h1>Vishal ALP Psycho</h1><p style="opacity:.85">RRB ALP CBAT Mock Test</p></div></div>
+
+<!-- ======== APP SHELL ======== -->
+<div id="shell">
+<header class="appbar">
+<span class="logo"><img src="icon-192.png" alt="" width="30" height="30" style="border-radius:8px"></span>
+<h1 id="pageT">Vishal ALP Psycho</h1>
+<div class="lang" role="group" aria-label="Language"><button data-l="hi">हिं</button><button data-l="en">EN</button></div>
+</header>
+
+<main id="home" class="pg">
+<div class="card hero">
+<svg class="rail" viewBox="0 0 160 120" fill="none" stroke="#fff" stroke-width="6"><path d="M20 120 60 0M140 120 100 0"/><path d="M30 95h100M40 65h80M50 35h60M56 12h48" stroke-width="5"/></svg>
+<h2 style="font-size:24px" data-t="heroT"></h2>
+<p data-t="heroP"></p>
+<div class="row"><button class="btn w" id="fullBtn" data-t="fullBtn"></button></div>
+</div>
+<div class="card" id="nameCard">
+<h2 style="font-size:18px" data-t="nameT"></h2>
+<input type="text" id="nm" maxlength="40" style="margin-top:10px" autocomplete="name">
+<div class="row" style="margin-top:10px"><button class="btn" id="nmSave" data-t="save"></button></div>
+</div>
+<h2 style="font-size:18px;margin:18px 4px 0" data-t="secHead"></h2>
+<div class="grid5" id="tiles"></div>
+<div class="card hide" id="pdfBox"><h2 style="font-size:18px" data-t="pdfT"></h2><div id="pdfList"></div></div>
+<div class="card"><h2 style="font-size:18px" data-t="patT"></h2><div id="pattern" class="small" style="margin-top:6px"></div></div>
+</main>
+
+<main id="tests" class="pg hide">
+<div class="card">
+<h2 data-t="setT"></h2>
+<label class="lab" data-t="whichSec"></label>
+<div class="chips" id="tSec"></div>
+<label class="lab" data-t="level"></label>
+<div class="chips" id="tDiff"></div>
+<label class="lab" data-t="qCount"></label>
+<div class="chips" id="tN"></div>
+<label class="lab" data-t="time"></label>
+<div class="chips" id="tTm"></div>
+<p class="small" id="tNote" style="margin-top:10px"></p>
+<div class="row" style="margin-top:12px"><button class="btn" id="tStart" data-t="start"></button></div>
+</div>
+</main>
+
+<main id="study" class="pg hide">
+<div class="chips" id="sTabs" style="margin-top:4px"></div>
+<div class="card theory" id="sBody"></div>
+<div class="card" id="sDemo"></div>
+</main>
+
+<main id="results" class="pg hide">
+<div class="card"><h2 data-t="resT"></h2><div id="resList" style="margin-top:6px"></div></div>
+</main>
+
+<main id="about" class="pg hide">
+<div class="card"><h2>Vishal ALP Psycho</h2><p data-t="aboutP"></p>
+<div class="kv"><span data-t="installT"></span><b></b></div><p class="small" data-t="installP"></p>
+<div class="kv"><span data-t="dataT"></span><b id="dataInfo"></b></div>
+<p class="small" data-t="discl"></p>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="clearHist" data-t="clearHist"></button></div>
+<p class="small" style="text-align:center;margin-top:18px">v1.0 · <a href="#admin" style="color:var(--mute)">Admin</a></p>
+</div>
+</main>
+
+<nav class="nav" id="nav">
+<button data-p="home"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-t="nHome"></span></button>
+<button data-p="tests"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span data-t="nTest"></span></button>
+<button data-p="study"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><span data-t="nStudy"></span></button>
+<button data-p="results"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span data-t="nRes"></span></button>
+<button data-p="about"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span data-t="nMore"></span></button>
+</nav>
+</div>
+
+<!-- ======== EXAM MODE ======== -->
+<div id="exam" class="hide">
+<div class="xbar"><div class="in">
+<div class="ttl" id="xT"></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="hi">हिं</button><button data-l="en">EN</button></div>
+<span class="timer" id="timer">00:00</span>
+</div><div class="prog"><i id="pbar"></i></div></div>
+<main style="padding-bottom:40px">
+<!-- instruction -->
+<div id="xInst" class="card hide"></div>
+<!-- memo -->
+<div id="xMemo" class="card memo hide"></div>
+<!-- question -->
+<div id="xQ" class="hide">
+<div class="qcard">
+<div class="qmeta"><span id="qno"></span><span id="qlv"></span></div>
+<div class="qt" id="qt"></div>
+<div id="qfig"></div>
+<div id="opts"></div>
+</div>
+<div class="tools">
+<button class="btn ghost" id="prev">←</button>
+<button class="btn ghost" id="mark" data-t="mark"></button>
+<button class="btn ghost" id="clr" data-t="clear"></button>
+<button class="btn" id="next" data-t="next"></button>
+</div>
+<div class="card">
+<div class="row" style="align-items:center"><h3 style="flex:1;font-size:16px" data-t="palette"></h3><button class="btn red" id="subSec" style="flex:none" data-t="submitSec"></button></div>
+<div class="pal" id="pal"></div>
+</div>
+<p class="small" style="text-align:center"><button class="btn ghost" id="quit" style="margin-top:10px" data-t="quit"></button></p>
+</div>
+<!-- final -->
+<div id="xRes" class="hide"></div>
+</main>
+</div>
+
+<!-- ======== ADMIN ======== -->
+<div id="adm" class="hide">
+<header class="appbar"><h1>Admin panel</h1><button class="btn w" id="admBack" style="min-height:36px;padding:6px 12px">← App</button></header>
+<main>
+<div class="card">
+<p class="small">Yahan jo banaoge wo pehle sirf <b>is phone</b> pe save hoga. Sabke phone pe bhejne ke liye <b>Publish</b> tab ke steps karo (GitHub pe upload sirf aap kar sakte ho).</p>
+<div class="chips" id="admTabs" style="margin-top:10px"><button class="chip on" data-t2="one">Ek sawal</button><button class="chip" data-t2="bulk">Bulk paste</button><button class="chip" data-t2="pdf">PDF paper</button><button class="chip" data-t2="list">Mere items</button><button class="chip" data-t2="pub">Publish</button></div>
+<p class="small" id="admState" style="margin-top:10px"></p>
+</div>
+
+<div class="card" data-p2="one">
+<h2>Naya sawal</h2>
+<label class="lab" for="aSec">Section</label><select id="aSec"></select>
+<label class="lab" for="aLv">Level</label><select id="aLv"><option value="1">Easy</option><option value="2">Moderate</option><option value="3">Tough</option></select>
+<label class="lab" for="aQen">Sawal (English)</label><textarea id="aQen" rows="2"></textarea>
+<label class="lab" for="aQhi">सवाल (हिंदी) — optional</label><textarea id="aQhi" rows="2"></textarea>
+<label class="lab" for="aImg">Photo / figure (optional)</label><input type="file" id="aImg" accept="image/*"><div id="aImgP" class="small"></div>
+<label class="lab">Options — sahi wale ka gol dabao (5th optional)</label>
+<div id="aOpts"></div>
+<label class="lab" for="aXen">Solution (English)</label><textarea id="aXen" rows="2"></textarea>
+<label class="lab" for="aXhi">हल (हिंदी) — optional</label><textarea id="aXhi" rows="2"></textarea>
+<p class="err" id="aErr"></p>
+<div class="row"><button class="btn" id="aAdd">Sawal save karo</button></div>
+</div>
+
+<div class="card hide" data-p2="bulk">
+<h2>Bulk paste</h2>
+<p class="small">Har sawal ke beech ek khaali line. Section: mem / fd / dp / cn / ps (Memory, Following Directions, Depth, Concentration, Perceptual). "Section:" ek baar likhne pe aage bhi lagega.</p>
+<pre class="fmt">Section: fd
+Level: 2
+Q: Write the 2nd and 4th letters of the word TRAIN.
+QH: शब्द TRAIN के दूसरे और चौथे अक्षर लिखें।
+A) RI
+B) RA
+C) TI
+D) AN
+Ans: A
+Sol: T-R-A-I-N → 2nd R, 4th I = RI
+SolH: दूसरा R, चौथा I = RI</pre>
+<textarea id="bTxt" rows="10" placeholder="Yahan paste karo…"></textarea>
+<div class="row"><button class="btn" id="bAdd">Sab add karo</button></div>
+<p id="bMsg"></p>
+</div>
+
+<div class="card hide" data-p2="pdf">
+<h2>PDF paper jodo</h2>
+<ol class="small">
+<li>PDF ka naam chhota aur bina space ke rakho, jaise <b>alp-psycho-set1.pdf</b>.</li>
+<li>GitHub repo mein <b>+ → Upload files</b> se ye PDF upload karke Commit karo.</li>
+<li>Neeche wahi naam aur ek title likhkar save karo, phir <b>Publish</b> karo.</li>
+</ol>
+<label class="lab" for="fT">Title</label><input type="text" id="fT" placeholder="ALP Psycho Practice Set 1 (PDF)">
+<label class="lab" for="fF">File ka naam (ya poora https link)</label><input type="text" id="fF" placeholder="alp-psycho-set1.pdf">
+<div class="row" style="margin-top:12px"><button class="btn" id="fAdd">PDF save karo</button></div>
+<p id="fMsg"></p>
+</div>
+
+<div class="card hide" data-p2="list"><h2>Mere items</h2><div id="lList"></div></div>
+
+<div class="card hide" data-p2="pub">
+<h2>Sabke liye publish</h2>
+<p id="pubInfo"></p>
+<div class="row"><button class="btn" id="pubDl">data.json download karo</button></div>
+<ol>
+<li>Upar wala button dabao — <b>data.json</b> Downloads mein aayegi.</li>
+<li>GitHub → <b>vishal-alp-psycho</b> repo → <b>+ → Upload files</b> → data.json chuno → <b>Commit changes</b>.</li>
+<li>3–4 minute baad sabke app mein update aa jayega.</li>
+</ol>
+<details><summary class="small">Is phone ka draft hatao</summary><button class="btn ghost" id="pubReset" style="margin-top:8px">Draft hatao</button></details>
+</div>
+</main>
+</div>
+
+<div class="sheet hide" id="sheet"><div class="card" id="sheetIn"></div></div>
+
+<script>
+{
+// ---------- basics ----------
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={get(k,d){try{const v=localStorage.getItem('alp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('alp_'+k,JSON.stringify(v))}catch(e){}}};
+let L=LS.get('lang','hi');
+const T=o=>o==null?'':typeof o=='string'?o:(o[L]||o.en||o.hi||'');
+const B=(en,hi)=>({en,hi});
+const ord=n=>n+(n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th');
+function fill(arr,ans,more,k=5){const o=[ans];for(const v of arr){if(o.length>=k)break;if(!o.some(x=>JSON.stringify(x)==JSON.stringify(v)))o.push(v)}let i=0;while(o.length<k&&i<200){const v=more(i++);if(!o.some(x=>JSON.stringify(x)==JSON.stringify(v)))o.push(v)}return o}
+const nums=(ans,k=5,step=1)=>fill(shuf([-2,-1,1,2,3,-3].map(d=>ans+d*step)).filter(v=>v>=0),ans,i=>ans+i+4,k);
+const LV=B(['','Easy','Moderate','Tough'],['','आसान','मध्यम','कठिन']);
+const lvName=l=>T(LV)[l];
+
+// ---------- UI text ----------
+const UI={
+heroT:B('RRB ALP CBAT Psycho Test','RRB ALP CBAT साइको टेस्ट'),
+heroP:B('All 5 test batteries, real exam timer, easy → tough, Hindi & English.','पाँचों टेस्ट बैटरी, असली परीक्षा जैसा टाइमर, आसान → कठिन, हिंदी और अंग्रेज़ी।'),
+fullBtn:B('Start full mock (5 sections)','पूरा मॉक टेस्ट शुरू करें (5 सेक्शन)'),
+nameT:B('Your name (for scorecard)','आपका नाम (स्कोरकार्ड के लिए)'),save:B('Save','सेव करें'),
+secHead:B('Test batteries','टेस्ट बैटरी'),pdfT:B('PDF papers','PDF पेपर'),patT:B('Exam pattern','परीक्षा पैटर्न'),
+setT:B('Create mock test','मॉक टेस्ट बनाएँ'),whichSec:B('Section','सेक्शन'),level:B('Level','स्तर'),qCount:B('Questions','प्रश्न'),time:B('Time (minutes)','समय (मिनट)'),start:B('Start test','टेस्ट शुरू करें'),
+resT:B('My results','मेरे परिणाम'),nHome:B('Home','होम'),nTest:B('Mock','मॉक'),nStudy:B('Study','पढ़ाई'),nRes:B('Results','परिणाम'),nMore:B('More','अधिक'),
+aboutP:B('Practice app for the RRB ALP Computer Based Aptitude Test (psycho test).','RRB ALP कंप्यूटर आधारित एप्टीट्यूड टेस्ट (साइको टेस्ट) की प्रैक्टिस ऐप।'),
+installT:B('Install','इंस्टॉल'),installP:B('Chrome ⋮ menu → Install app. Works offline after first open.','Chrome ⋮ मेनू → Install app. एक बार खुलने के बाद बिना इंटरनेट के भी चलता है।'),
+dataT:B('Question bank','प्रश्न बैंक'),
+discl:B('Questions are generated in the CBAT pattern for practice; they are not official RRB papers. In the real exam the T-score is calculated relative to all candidates, so the accuracy shown here is a guide, not a T-score.','प्रश्न अभ्यास के लिए CBAT पैटर्न पर बनाए जाते हैं; ये RRB के आधिकारिक पेपर नहीं हैं। असली परीक्षा में T-score सभी उम्मीदवारों के आधार पर निकलता है, इसलिए यहाँ दिखाई गई सटीकता सिर्फ़ अनुमान है।'),
+clearHist:B('Clear my results','मेरे परिणाम मिटाएँ'),
+mark:B('Review','रिव्यू'),clear:B('Clear','हटाएँ'),next:B('Next','आगे'),palette:B('Question palette','प्रश्न पैलेट'),submitSec:B('Submit section','सेक्शन सबमिट'),quit:B('Exit test','टेस्ट छोड़ें')
+};
+function applyUI(){document.documentElement.lang=L;$$('[data-t]').forEach(e=>{const v=UI[e.dataset.t];if(v)e.textContent=T(v)});$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==L))}
+$$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;LS.set('lang',L);applyUI();refresh();if(typeof RUN!='undefined'&&RUN){const c=RUN.cur;if(c&&c.ph=='q')drawQ();else if(c&&c.ph=='inst')drawInst();else if(c&&c.ph=='memo')drawMemo();else if(!c&&RUN.results.length&&!$('#xRes').classList.contains('hide'))drawSols('all')}});
+
+// ---------- drawing helpers ----------
+function isoSVG(H,labels,s=34){const W=H.length,D=H[0].length,cubes=[];
+  for(let x=0;x<W;x++)for(let y=0;y<D;y++)for(let z=0;z<H[x][y];z++)cubes.push([x,y,z]);
+  cubes.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2])||a[2]-b[2]);
+  const P=(x,y,z)=>[(x-y)*.866*s,(x+y)*.5*s-z*s];let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9,out='';
+  const poly=(pts,f)=>{const p=pts.map(q=>P(...q));p.forEach(([a,b])=>{mnx=Math.min(mnx,a);mxx=Math.max(mxx,a);mny=Math.min(mny,b);mxy=Math.max(mxy,b)});return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>`};
+  for(const [x,y,z] of cubes){out+=poly([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],'#f4f6fa')+poly([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],'#8d99ab')+poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#c3cad6')}
+  for(const l of labels){const [a,b]=P(l.x+.5,l.y+.5,l.z+1);out+=`<text x="${a.toFixed(1)}" y="${(b+6).toFixed(1)}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${s*.55}" fill="#b91c1c">${l.t}</text>`}
+  const pad=8;return `<svg viewBox="${(mnx-pad).toFixed(0)} ${(mny-pad).toFixed(0)} ${(mxx-mnx+2*pad).toFixed(0)} ${(mxy-mny+2*pad).toFixed(0)}" width="${(mxx-mnx+2*pad).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`}
+function shapeSVG(pts,rot,mir,size=72){const c=Math.cos(rot),s=Math.sin(rot);const p=pts.map(([x,y])=>{x=mir?-x:x;return[x*c-y*s,x*s+y*c]});
+  return `<svg viewBox="-1.25 -1.25 2.5 2.5" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><polygon points="${p.map(q=>q.map(v=>v.toFixed(3)).join(',')).join(' ')}" fill="#dbe4f5" stroke="#111827" stroke-width=".07" stroke-linejoin="round"/><circle cx="${p[0][0].toFixed(3)}" cy="${p[0][1].toFixed(3)}" r=".09" fill="#111827"/></svg>`}
+const table=(rows,head)=>`<table class="ftab">${head?`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const gridTable=(g)=>`<table class="ftab"><tr><th></th>${g[0].map((_,c)=>`<th>C${c+1}</th>`).join('')}</tr>${g.map((r,i)=>`<tr><th>R${i+1}</th>${r.map(v=>`<td>${v||'&nbsp;'}</td>`).join('')}</tr>`).join('')}</table>`;
+
+// ---------- question generators ----------
+// each returns {q:{en,hi}, fig, o:[str|{en,hi}], oh (options are svg), a:0, x:{en,hi}, fixed}
+const SYM=['★','●','▲','■','◆','✚','♥','♣','♠','☀︎','☂︎','✈︎','⚓︎','☎︎','✿','✂︎','☾','⌂','♫','✉︎'];
+const STN=[B('Patna','पटना'),B('Lucknow','लखनऊ'),B('Kanpur','कानपुर'),B('Prayagraj','प्रयागराज'),B('Varanasi','वाराणसी'),B('Gorakhpur','गोरखपुर'),B('Agra','आगरा'),B('Jhansi','झांसी'),B('Bhopal','भोपाल'),B('Nagpur','नागपुर'),B('Howrah','हावड़ा'),B('Asansol','आसनसोल'),B('Gaya','गया'),B('Itarsi','इटारसी'),B('Ajmer','अजमेर'),B('Jaipur','जयपुर'),B('Surat','सूरत'),B('Ratlam','रतलाम'),B('Bareilly','बरेली'),B('Mathura','मथुरा')];
+
+// MEMORY (sets): return {memo:{html,sec,title}, qs:[...]}
+function memPic(l){const n=[6,9,12][l-1],k=[4,6,8][l-1],sec=[60,45,40][l-1];const sy=shuf(SYM).slice(0,n);const nu=shuf(Array.from({length:89},(_,i)=>i+11)).slice(0,n);
+  const html=`<div class="mgrid">${sy.map((s,i)=>`<div><div class="sy">${s}</div><div class="nu">${nu[i]}</div></div>`).join('')}</div>`;
+  const qs=shuf(sy.map((s,i)=>i)).slice(0,k).map(i=>{if(rnd(0,2)){const near=l==3?[nu[i]+1,nu[i]-1,+String(nu[i]).split('').reverse().join('')]:[];return{q:B(`Which number was shown with the symbol ${sy[i]} ?`,`चिह्न ${sy[i]} के साथ कौन सी संख्या दिखाई गई थी?`),o:fill(shuf(near.concat(nu.filter((_,j)=>j!=i))),nu[i],t=>nu[i]+t+5).map(String),x:B(`${sy[i]} was paired with ${nu[i]}.`,`${sy[i]} के साथ ${nu[i]} था।`)}}
+    return{q:B(`Which symbol was shown with the number ${nu[i]}?`,`संख्या ${nu[i]} के साथ कौन सा चिह्न था?`),o:fill(shuf(sy.filter((_,j)=>j!=i)),sy[i],t=>SYM[t%SYM.length]),x:B(`${nu[i]} was paired with ${sy[i]}.`,`${nu[i]} के साथ ${sy[i]} था।`),big:1}});
+  return{memo:{html,sec,title:B('Remember each symbol with its number','हर चिह्न को उसकी संख्या के साथ याद रखें')},qs}}
+function memTrain(l){const n=[5,7,9][l-1],k=[4,6,8][l-1],sec=[60,50,45][l-1];const st=shuf(STN).slice(0,n);const tr=shuf(Array.from({length:900},(_,i)=>12000+i*7+rnd(0,6))).slice(0,n);const pf=st.map(()=>rnd(1,12));
+  const html=B(table(st.map((s,i)=>[tr[i],s.en,pf[i]]),['Train no.','Station','Platform']),table(st.map((s,i)=>[tr[i],s.hi,pf[i]]),['गाड़ी सं.','स्टेशन','प्लेटफ़ॉर्म']));
+  const qs=shuf(st.map((_,i)=>i)).slice(0,k).map(i=>{const t=rnd(0,2);
+    if(t==0)return{q:B(`Train no. ${tr[i]} was going to which station?`,`गाड़ी संख्या ${tr[i]} किस स्टेशन जा रही थी?`),o:fill(shuf(st.filter((_,j)=>j!=i)),st[i],j=>STN[j%STN.length]),x:B(`${tr[i]} → ${st[i].en}, platform ${pf[i]}.`,`${tr[i]} → ${st[i].hi}, प्लेटफ़ॉर्म ${pf[i]}।`)};
+    if(t==1)return{q:B(`The train to ${st[i].en} was on which platform?`,`${st[i].hi} जाने वाली गाड़ी किस प्लेटफ़ॉर्म पर थी?`),o:nums(pf[i]).map(String),x:B(`${st[i].en}: platform ${pf[i]}.`,`${st[i].hi}: प्लेटफ़ॉर्म ${pf[i]}।`)};
+    return{q:B(`What was the train number for ${st[i].en}?`,`${st[i].hi} की गाड़ी संख्या क्या थी?`),o:fill(shuf(tr.filter((_,j)=>j!=i).concat(l==3?[tr[i]+1,tr[i]+10]:[])),tr[i],j=>tr[i]+j+3).map(String),x:B(`${st[i].en}: ${tr[i]}.`,`${st[i].hi}: ${tr[i]}।`)}});
+  return{memo:{html,sec,title:B('Remember the train chart','गाड़ी चार्ट याद रखें'),lang:1},qs}}
+function memGrid(l){const R=[4,5,5][l-1],C=[4,5,6][l-1],n=[5,8,11][l-1],k=[4,6,8][l-1],sec=[50,45,40][l-1];
+  const g=Array.from({length:R},()=>Array(C).fill(''));const cells=shuf(Array.from({length:R*C},(_,i)=>i)).slice(0,n);const letters=shuf('ABCDEFGHJKLMNPRSTUVWXYZ'.split('')).slice(0,n);
+  cells.forEach((c,i)=>g[Math.floor(c/C)][c%C]=letters[i]);const html=gridTable(g);
+  const qs=shuf(cells.map((c,i)=>i)).slice(0,k).map(i=>{const r=Math.floor(cells[i]/C)+1,c=cells[i]%C+1;
+    if(rnd(0,1))return{q:B(`Which letter was in Row ${r}, Column ${c}?`,`पंक्ति ${r}, स्तंभ ${c} में कौन सा अक्षर था?`),o:fill(shuf(letters.filter((_,j)=>j!=i)),letters[i],j=>'QIO'[j%3]),x:B(`R${r} C${c} = ${letters[i]}`,`पंक्ति ${r} स्तंभ ${c} = ${letters[i]}`)};
+    const cand=shuf(cells.filter((_,j)=>j!=i).map(cc=>`R${Math.floor(cc/C)+1}-C${cc%C+1}`).concat([`R${c<=R?c:r}-C${r<=C?r:c}`]));
+    return{q:B(`Where was the letter ${letters[i]}?`,`अक्षर ${letters[i]} कहाँ था?`),o:fill(cand,`R${r}-C${c}`,j=>`R${(j%R)+1}-C${((j+2)%C)+1}`),x:B(`${letters[i]} was at Row ${r}, Column ${c}.`,`${letters[i]} पंक्ति ${r}, स्तंभ ${c} में था।`)}});
+  return{memo:{html,sec,title:B('Remember the position of each letter','हर अक्षर की जगह याद रखें')},qs}}
+
+// FOLLOWING DIRECTIONS
+const WORDS=['DIRECTION','LOCOMOTIVE','RAILWAY','PLATFORM','ENGINEER','SIGNALMAN','JUNCTION','STATION','PASSENGER','CONDUCTOR','TRACKMAN','CROSSING','SHUNTING','INSPECTOR','ELECTRIC','BOGIES'];
+function fdWord(l){const w=pick(WORDS.filter(x=>x.length>=6));const k=[3,4,4][l-1];const pos=shuf(Array.from({length:w.length},(_,i)=>i+1)).slice(0,k);let ans=pos.map(p=>w[p-1]).join('');const rev=l==3;if(rev)ans=ans.split('').reverse().join('');
+  const alt=[pos.map(p=>w[p]||w[0]).join(''),pos.map(p=>w[p-2]||w[1]).join(''),ans.split('').reverse().join(''),pos.slice().sort((a,b)=>a-b).map(p=>w[p-1]).join(''),shuf(ans.split('')).join('')];
+  return{q:B(`Write the letters at positions ${pos.join(', ')} of the word ${w}, in that order${rev?', then write the result in reverse':''}.`,`शब्द ${w} के क्रमांक ${pos.join(', ')} वाले अक्षर इसी क्रम में लिखें${rev?', फिर परिणाम को उल्टे क्रम में लिखें':''}।`),
+    o:fill(alt.filter(a=>a!=ans),ans,i=>shuf(ans.split('')).join('')+(i>20?'X':'')),x:B(`${w.split('').map((c,i)=>(i+1)+'='+c).join(' ')} → ${pos.map(p=>w[p-1]).join('')}${rev?' → reversed '+ans:''}`,`${w.split('').map((c,i)=>(i+1)+'='+c).join(' ')} → ${pos.map(p=>w[p-1]).join('')}${rev?' → उल्टा '+ans:''}`),big:1}}
+function fdGrid(l){const R=[3,4,5][l-1],C=[4,5,6][l-1];const pool='ABCDEFGHKLMNPRSTUVXYZ23456789'.split('');const g=Array.from({length:R},()=>Array.from({length:C},()=>pick(pool)));
+  let r=rnd(1,R),c=rnd(1,C),steps=[],r0=r,c0=c;const nSteps=[1,2,3][l-1];const dirs=[[0,1,B('right','दाएँ')],[1,0,B('down','नीचे')],[0,-1,B('left','बाएँ')],[-1,0,B('up','ऊपर')]];
+  for(let t=0;t<nSteps;t++){const ok=dirs.map(d=>{const m=d[0]?(d[0]>0?R-r:r-1):(d[1]>0?C-c:c-1);return[d,m]}).filter(x=>x[1]>0);const [d,m]=pick(ok);const k=rnd(1,Math.min(m,3));r+=d[0]*k;c+=d[1]*k;steps.push([k,d[2]])}
+  const ans=g[r-1][c-1];const near=[g[r-1]?.[c]||'',g[r-1]?.[c-2]||'',g[r]?.[c-1]||'',g[r-2]?.[c-1]||'',g[r0-1][c0-1]].filter(Boolean);
+  const sEn=steps.map(([k,d])=>`${k} step${k>1?'s':''} ${d.en}`).join(', then '),sHi=steps.map(([k,d])=>`${k} कदम ${d.hi}`).join(', फिर ');
+  return{q:B(`Start at Row ${r0}, Column ${c0}. Move ${sEn}. Which item do you reach?`,`पंक्ति ${r0}, स्तंभ ${c0} से शुरू करें। ${sHi} जाएँ। आप किस अक्षर/अंक पर पहुँचेंगे?`),fig:gridTable(g),
+    o:fill(shuf(near).filter(v=>v!=ans),ans,()=>pick(pool)),x:B(`Start R${r0}C${c0} (${g[r0-1][c0-1]}) → end R${r}C${c} = ${ans}`,`शुरुआत R${r0}C${c0} (${g[r0-1][c0-1]}) → अंत R${r}C${c} = ${ans}`)}}
+const DIRS=[B('North','उत्तर'),B('East','पूर्व'),B('South','दक्षिण'),B('West','पश्चिम')];
+function fdTurn(l){let d=rnd(0,3);const d0=d,n=[2,3,4][l-1];const opts=[[1,B('turn 90° right','90° दाएँ मुड़ें')],[3,B('turn 90° left','90° बाएँ मुड़ें')],[2,B('turn 180°','180° घूमें')]];if(l==3)opts.push([3,B('turn 270° right','270° दाएँ मुड़ें')]);
+  const seq=Array.from({length:n},()=>pick(opts));seq.forEach(s=>d=(d+s[0])%4);
+  return{q:B(`A loco pilot faces ${DIRS[d0].en}. He will ${seq.map(s=>s[1].en).join(', then ')}. Which direction does he face now?`,`एक लोको पायलट का मुँह ${DIRS[d0].hi} की ओर है। वह ${seq.map(s=>s[1].hi).join(', फिर ')}। अब उसका मुँह किस दिशा में है?`),
+    o:fill(shuf(DIRS.filter((_,i)=>i!=d)),DIRS[d],()=>DIRS[0],4),x:B(`Right = clockwise (N→E→S→W). ${DIRS[d0].en} → ${DIRS[d].en}.`,`दाएँ = घड़ी की दिशा (उ→पू→द→प)। ${DIRS[d0].hi} → ${DIRS[d].hi}।`)}}
+function fdRule(l){let n=rnd(11,60);const k=[1,2,3][l-1];const n0=n,tr=[n];for(let i=0;i<k;i++){n=n%2==0?n/2:n*3+1;tr.push(n)}
+  return{q:B(`Rule: if the number is even, divide it by 2; if it is odd, multiply by 3 and add 1. Apply the rule ${k} time${k>1?'s':''} starting from ${n0}. What is the result?`,`नियम: यदि संख्या सम है तो 2 से भाग दें; यदि विषम है तो 3 से गुणा करके 1 जोड़ें। ${n0} से शुरू करके यह नियम ${k} बार लगाएँ। परिणाम क्या है?`),
+    o:fill(shuf([n+1,n-1,tr[k-1]||n+2,n*2,Math.round(n/2)+1]).filter(v=>v>0&&v!=n),n,i=>n+i+3).map(String),x:B(tr.join(' → '),tr.join(' → '))}}
+
+// DEPTH PERCEPTION
+function heightmap(l){const W=[3,3,4][l-1],D=[3,4,4][l-1],mh=[2,3,4][l-1];let H;do{H=Array.from({length:W},()=>Array.from({length:D},()=>Math.random()<.18?0:rnd(1,mh)))}while(H.flat().reduce((a,b)=>a+b,0)<[5,9,14][l-1]);return H}
+function labelable(H){const W=H.length,D=H[0].length,out=[];for(let x=0;x<W;x++)for(let y=0;y<D;y++){const h=H[x][y];if(!h)continue;let ok=true;for(let k=1;x+k<W&&y+k<D;k++)if(H[x+k][y+k]>h+k-1)ok=false;if(ok)out.push({x,y,z:h-1})}return out}
+function touches(H,c){const {x,y,z}=c;let n=z>0?1:0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(H[X]&&H[X][Y]!=null&&H[X][Y]>z)n++}return n}
+function dpCount(l){const H=heightmap(l),tot=H.flat().reduce((a,b)=>a+b,0);
+  return{q:B('How many blocks are there in the figure? (Hidden blocks that support the visible ones are counted.)','आकृति में कुल कितने ब्लॉक हैं? (दिखने वाले ब्लॉकों को सहारा देने वाले छिपे ब्लॉक भी गिनें।)'),fig:isoSVG(H,[]),o:nums(tot).map(String),
+    x:B(`Count column by column: ${H.map(r=>r.join('+')).join(' + ')} = ${tot}`,`स्तंभ-दर-स्तंभ गिनें: ${H.map(r=>r.join('+')).join(' + ')} = ${tot}`)}}
+function dpTouch(l){let H,cs;do{H=heightmap(l);cs=labelable(H)}while(!cs.length);const c=pick(cs),n=touches(H,c);
+  return{q:B('How many blocks does block A touch? (Only face-to-face contact counts.)','ब्लॉक A कितने ब्लॉकों को छू रहा है? (केवल सतह से सतह का संपर्क गिनें।)'),fig:isoSVG(H,[{...c,t:'A'}]),o:fill(shuf([n-1,n+1,n+2,n-2,n+3]).filter(v=>v>=0),n,i=>n+i+4).map(String),
+    x:B(`Block A: below ${c.z>0?1:0} + sides ${n-(c.z>0?1:0)} = ${n}`,`ब्लॉक A: नीचे ${c.z>0?1:0} + बगल ${n-(c.z>0?1:0)} = ${n}`)}}
+function dpMost(l){let H,cs,vals,best;for(let t=0;t<200;t++){H=heightmap(Math.max(2,l));cs=shuf(labelable(H)).slice(0,[3,4,5][l-1]);if(cs.length<3)continue;vals=cs.map(c=>touches(H,c));const mx=Math.max(...vals);if(vals.filter(v=>v==mx).length==1){best=vals.indexOf(mx);break}}
+  if(best==null)return dpCount(l);const lt='ABCDE';
+  return{q:B('Which labelled block touches the largest number of blocks? (face-to-face)','किस अक्षर वाला ब्लॉक सबसे अधिक ब्लॉकों को छू रहा है? (सतह से सतह)'),fig:isoSVG(H,cs.map((c,i)=>({...c,t:lt[i]}))),
+    o:[lt[best],...cs.map((_,i)=>lt[i]).filter((_,i)=>i!=best)],x:B(cs.map((c,i)=>`${lt[i]}=${vals[i]}`).join(', '),cs.map((c,i)=>`${lt[i]}=${vals[i]}`).join(', '))}}
+
+// CONCENTRATION
+const digits=n=>{let s=String(rnd(1,9));while(s.length<n)s+=rnd(0,9);return s};
+function alter(s){const a=s.split('');if(Math.random()<.5){const i=rnd(0,a.length-2);if(a[i]==a[i+1])a[i+1]=String((+a[i+1]+1)%10);else[a[i],a[i+1]]=[a[i+1],a[i]]}else{const i=rnd(1,a.length-1);a[i]=String((+a[i]+rnd(1,9))%10)}return a.join('')}
+function cnPair(l){const n=[5,7,9][l-1],a=digits(n),same=Math.random()<.5,b=same?a:alter(a);
+  return{q:B('Are the two numbers exactly the same?','क्या दोनों संख्याएँ बिल्कुल समान हैं?'),fig:`<div class="mono">${a}<br><span style="color:#64748b">—</span><br>${b}</div>`,o:same?[B('Same','समान'),B('Different','भिन्न')]:[B('Different','भिन्न'),B('Same','समान')],fixedOrder:[B('Same','समान'),B('Different','भिन्न')],
+    x:same?B('Both numbers match digit by digit.','दोनों संख्याएँ हर अंक पर मेल खाती हैं।'):B(`They differ: ${a} vs ${b}`,`अंतर है: ${a} और ${b}`)}}
+function cnCount(l){const len=[20,30,45][l-1],d=rnd(0,9);let s='';for(let i=0;i<len;i++)s+=Math.random()<.17?d:pick('0123456789'.replace(String(d),'').split(''));const n=s.split('').filter(c=>c==d).length;
+  return{q:B(`How many times does the digit ${d} appear in the row below?`,`नीचे की पंक्ति में अंक ${d} कितनी बार आया है?`),fig:`<div class="mono" style="font-size:20px;word-break:break-all">${s.match(/.{1,5}/g).join(' ')}</div>`,o:nums(n).map(String),x:B(`The digit ${d} appears ${n} times.`,`अंक ${d} कुल ${n} बार आया है।`)}}
+function cnLetter(l){const len=[20,30,40][l-1],t=pick('BDEGKMPRS'.split(''));const pool='ABCDEFGHKLMNPRSTUVWXYZ'.replace(t,'');let s='';for(let i=0;i<len;i++)s+=Math.random()<.16?t:pick(pool.split(''));const n=s.split('').filter(c=>c==t).length;
+  return{q:B(`How many times does the letter ${t} appear below?`,`नीचे अक्षर ${t} कितनी बार आया है?`),fig:`<div class="mono" style="font-size:20px;word-break:break-all">${s.match(/.{1,5}/g).join(' ')}</div>`,o:nums(n).map(String),x:B(`The letter ${t} appears ${n} times.`,`अक्षर ${t} कुल ${n} बार आया है।`)}}
+function cnPairs(l){const n=[6,7,9][l-1];const rows=Array.from({length:5},()=>{const a=digits(n),s=Math.random()<.5;return[a,s?a:alter(a),s]});const k=rows.filter(r=>r[2]).length;
+  return{q:B('In how many of these pairs are both numbers exactly the same?','इनमें से कितने जोड़ों में दोनों संख्याएँ बिल्कुल समान हैं?'),fig:table(rows.map((r,i)=>[i+1,r[0],r[1]])),o:fill(shuf([0,1,2,3,4,5].filter(v=>v!=k)),k,()=>0,5).map(String),
+    x:B(rows.map((r,i)=>`${i+1}: ${r[2]?'same':'different'}`).join(', ')+` → ${k}`,rows.map((r,i)=>`${i+1}: ${r[2]?'समान':'भिन्न'}`).join(', ')+` → ${k}`)}}
+
+// PERCEPTUAL SPEED
+function randShape(n){const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(Math.random()-.5)*.5,r=.35+Math.random()*.65;pts.push([r*Math.cos(a),r*Math.sin(a)])}return pts}
+function psFig(l){const n=[6,8,10][l-1],pts=randShape(n);const rs=l==1?[0,Math.PI/2,Math.PI,3*Math.PI/2]:l==2?Array.from({length:8},(_,i)=>i*Math.PI/4):null;const R=()=>rs?pick(rs):Math.random()*Math.PI*2;
+  const pert=pts.map(p=>p.slice());const j=rnd(0,n-1),f=pick([.55,1.45]);pert[j]=[pert[j][0]*f,pert[j][1]*f];
+  const o=[shapeSVG(pts,R(),false),shapeSVG(pts,R(),true),shapeSVG(pts,R(),true),shapeSVG(pert,R(),false),shapeSVG(pts,R(),true)];
+  return{q:B('Which option is exactly the same as the given figure? (It may be rotated, but a mirror image is different.)','कौन सा विकल्प दी गई आकृति के बिल्कुल समान है? (आकृति घुमाई जा सकती है, पर दर्पण-प्रतिबिंब अलग माना जाएगा।)'),fig:shapeSVG(pts,0,false,120),o,oh:1,
+    x:B('Track the black dot and the shape around it clockwise: only one option keeps the same order without flipping.','काले बिंदु और उसके आसपास के आकार को घड़ी की दिशा में देखें: केवल एक विकल्प बिना पलटे वही क्रम रखता है।')}}
+function psSym(l){const n=[5,7,9][l-1],P='#@$%&*+=?!<>~^'.split('');const t=Array.from({length:n},()=>pick(P)).join('');const mk=()=>{const a=t.split('');if(Math.random()<.5){const i=rnd(0,n-2);[a[i],a[i+1]]=[a[i+1],a[i]]}else a[rnd(0,n-1)]=pick(P);return a.join('')};
+  return{q:B('Which option is exactly the same as the given group?','कौन सा विकल्प दिए गए समूह के बिल्कुल समान है?'),fig:`<div class="mono">${esc(t)}</div>`,o:fill([mk(),mk(),mk(),mk(),mk(),mk()],t,()=>mk()).map(esc),mono:1,x:B(`Exact copy: ${t}`,`हूबहू प्रति: ${t}`)}}
+
+// ---------- sections ----------
+const SECS=[
+{id:'mem',n:B('Memory Test','स्मृति परीक्षण'),sh:B('Memory','स्मृति'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg>',sets:[memPic,memTrain,memGrid],q:24,min:8},
+{id:'fd',n:B('Following Directions','निर्देश पालन परीक्षण'),sh:B('Directions','निर्देश'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M12 4h7l2 3-2 3h-7M12 13H5l-2 3 2 3h7"/></svg>',gens:[fdWord,fdGrid,fdTurn,fdRule],q:20,min:8},
+{id:'dp',n:B('Depth Perception','गहराई बोध परीक्षण'),sh:B('Depth','गहराई'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg>',gens:[dpCount,dpTouch,dpTouch,dpMost],q:20,min:8},
+{id:'cn',n:B('Concentration Test','एकाग्रता परीक्षण'),sh:B('Concentration','एकाग्रता'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',gens:[cnPair,cnPair,cnPair,cnCount,cnLetter,cnPairs],q:30,min:6},
+{id:'ps',n:B('Perceptual Speed','अवबोधन गति परीक्षण'),sh:B('Perceptual','अवबोधन'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',gens:[psFig,psFig,psSym],q:20,min:6}];
+const secById=id=>SECS.find(s=>s.id==id);
+
+// ---------- custom data (data.json + admin draft) ----------
+const EMPTY=()=>({v:1,updated:'',questions:[],pdfs:[]});
+let PUB=cleanData(LS.get('pub',null)),WORK=LS.get('work',null),pubLoaded=!!LS.get('pub',null);
+const sig=d=>JSON.stringify([d.questions,d.pdfs]);const dirty=()=>!!WORK&&sig(WORK)!==sig(PUB);const DATA=()=>dirty()?WORK:PUB;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function cleanQ(r){if(!r||!SECS.some(s=>s.id==r.sec))return null;const o=(Array.isArray(r.o)?r.o:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,5),a=+r.a,qen=String(r.q?.en||'').trim(),qhi=String(r.q?.hi||'').trim();
+  if(!(qen||qhi)||o.length<2||!(a>=0&&a<o.length))return null;const img=typeof r.img=='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(r.img)?r.img:'';
+  return{id:String(r.id||uid()),sec:r.sec,lv:[1,2,3].includes(+r.lv)?+r.lv:2,q:{en:qen||qhi,hi:qhi||qen},img,o,a,x:{en:String(r.x?.en||'').trim(),hi:String(r.x?.hi||r.x?.en||'').trim()}}}
+function cleanData(d){const out=EMPTY();if(!d||typeof d!='object')return out;out.updated=String(d.updated||'');out.questions=(Array.isArray(d.questions)?d.questions:[]).map(cleanQ).filter(Boolean);
+  out.pdfs=(Array.isArray(d.pdfs)?d.pdfs:[]).map(p=>p&&p.title&&p.file&&(/^https:\/\//.test(p.file)||/^[\w.\-\/]+\.pdf$/i.test(p.file))?{id:String(p.id||uid()),title:String(p.title).slice(0,100),file:String(p.file)}:null).filter(Boolean);return out}
+async function loadData(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){PUB=cleanData(await r.json());LS.set('pub',PUB);pubLoaded=true}else if(r.status==404){PUB=EMPTY();pubLoaded=true}}catch(e){}
+  if(WORK&&!dirty()){WORK=null;LS.set('work',null)}refresh()}
+const custQ=(sec,l)=>DATA().questions.filter(q=>q.sec==sec&&(!l||q.lv==l)).map(q=>({q:q.q,o:q.o,a:q.a,x:q.x,img:q.img,custom:1,lv:q.lv,id:'c'+q.id}));
+
+// ---------- build a section paper ----------
+let seen=new Set(LS.get('seen',[]));
+function levelSeq(diff,n){if(diff=='mix'){const a=[];for(let i=0;i<n;i++)a.push(i<n*.35?1:i<n*.75?2:3);return a}return Array(n).fill(+diff)}
+function finalize(q,l,extra){const n=q.o.length;let ord=shuf(Array.from({length:n},(_,i)=>i));
+  if(q.fixedOrder){const want=q.fixedOrder.map(fo=>q.o.findIndex(o=>o.en==fo.en));ord=want}
+  return{...q,a:q.a??0,lv:q.lv||l,ord,...extra}}
+function buildSec(sec,diff,n){const S=secById(sec),lvls=levelSeq(diff,n),out=[];
+  const cust=shuf(custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));let ci=0;
+  if(S.sets){let i=0,setNo=0;while(out.length<n&&i<200){i++;const l=lvls[Math.min(out.length,n-1)];const st=S.sets[setNo%S.sets.length](l);setNo++;const memoId='m'+uid();
+      st.qs.slice(0,n-out.length).forEach((q,k)=>out.push(finalize(q,l,{memo:k==0?{...st.memo,id:memoId}:null,memoRef:{...st.memo,id:memoId}})))}
+    // custom memory questions appended (as normal questions)
+    while(ci<cust.length&&out.length<n+Math.floor(n*.2)){out.push(finalize(cust[ci++],2));}
+    return out.slice(0,Math.max(n,out.length))}
+  const texts=new Set();let guard=0;
+  for(let i=0;i<n&&guard<n*40;guard++){const l=lvls[i];let q;
+    const useC=ci<cust.length&&Math.random()<.3&&(!cust[ci].lv||diff=='mix'||cust[ci].lv==+diff);
+    if(useC)q=cust[ci++];else q=pick(S.gens)(l);
+    const key=T(q.q)+(q.fig||'');if(texts.has(key))continue;texts.add(key);out.push(finalize(q,l));i++}
+  return out}
+
+// ---------- pages ----------
+const pages=['home','tests','study','results','about'];
+let page='home';
+function go(p){page=p;pages.forEach(x=>$('#'+x).classList.toggle('hide',x!=p));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==p));scrollTo(0,0);refresh()}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+let prof=LS.get('prof',{nm:''}),hist=LS.get('hist',[]);
+function refresh(){applyUI();
+  $('#pageT').textContent=page=='home'?'Vishal ALP Psycho':T({tests:UI.nTest,study:UI.nStudy,results:UI.nRes,about:UI.nMore}[page]);
+  $('#nameCard').classList.toggle('hide',!!prof.nm);$('#nm').placeholder=T(B('e.g. Vishal Gond','जैसे: विशाल गोंड'));
+  if(prof.nm)$('.hero h2').textContent=T(B('Hi ','नमस्ते '))+prof.nm.split(' ')[0];
+  $('#tiles').innerHTML=SECS.map((s,i)=>`<div class="tile"><div class="ic">${s.ic}</div><b>${i+1}. ${esc(T(s.n))}</b><small>${s.q} ${T(B('Q','प्रश्न'))} · ${s.min} ${T(B('min','मिनट'))}${s.sets?' + '+T(B('memorise','याद करना')):''}</small><div class="acts"><button data-mock="${s.id}">${T(B('Mock','मॉक'))}</button><button data-study="${s.id}">${T(B('Study','पढ़ाई'))}</button></div></div>`).join('')+
+    `<div class="tile" style="background:var(--pri2);border-color:transparent"><div class="ic" style="background:var(--pri);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div><b>${T(B('Custom test','अपना टेस्ट'))}</b><small>${T(B('Pick section, level, time','सेक्शन, स्तर, समय चुनें'))}</small><div class="acts"><button data-go="tests">${T(B('Create','बनाएँ'))}</button></div></div>`;
+  const pd=DATA().pdfs;$('#pdfBox').classList.toggle('hide',!pd.length);
+  $('#pdfList').innerHTML=pd.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><p><b>${esc(p.title)}</b></p><span class="btn" style="min-height:36px;padding:6px 12px">PDF</span></a>`).join('');
+  $('#pattern').innerHTML=T(B(`<ul style="padding-left:18px;margin:4px 0"><li>5 test batteries — each has its own instructions and timer.</li><li>Memory test: a separate memorising time, then questions (picture cannot be seen again).</li><li>No negative marking — answer every question.</li><li>Minimum T-score of 42 in <b>each</b> battery; T-score is relative to all candidates.</li><li>Available in Hindi and English.</li></ul>`,`<ul style="padding-left:18px;margin:4px 0"><li>5 टेस्ट बैटरी — हर एक के अलग निर्देश और अलग टाइमर।</li><li>स्मृति टेस्ट: पहले याद करने का अलग समय, फिर प्रश्न (चित्र दोबारा नहीं दिखेगा)।</li><li>कोई नकारात्मक अंकन नहीं — हर प्रश्न का उत्तर दें।</li><li><b>हर</b> बैटरी में न्यूनतम T-score 42; T-score सभी उम्मीदवारों के सापेक्ष होता है।</li><li>हिंदी और अंग्रेज़ी दोनों में।</li></ul>`));
+  drawTests();drawStudy();drawResults();
+  $('#dataInfo').textContent=`∞ + ${DATA().questions.length} · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
+  if(!$('#adm').classList.contains('hide'))admDraw()}
+$('#nmSave').onclick=()=>{const v=$('#nm').value.trim();if(v.length<2)return;prof.nm=v;LS.set('prof',prof);refresh()};
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mock){tSel.sec=b.dataset.mock;applySecDefaults();go('tests')}if(b.dataset.study){stTab=b.dataset.study;go('study')}if(b.dataset.go)go(b.dataset.go)});
+
+// ---------- test setup ----------
+const tSel={sec:'mem',diff:'mix',n:24,min:8};
+function applySecDefaults(){if(tSel.sec=='full'){tSel.n=0;tSel.min=0;return}const s=secById(tSel.sec);tSel.n=s.q;tSel.min=s.min}
+function chipRow(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button class="chip${v==cur?' on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tSel[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(key=='sec')applySecDefaults();drawTests()}}
+function drawTests(){chipRow($('#tSec'),[['full',T(B('Full mock (all 5)','पूरा मॉक (पाँचों)'))],...SECS.map(s=>[s.id,T(s.sh)])],tSel.sec,'sec');
+  chipRow($('#tDiff'),[['mix',T(B('Easy → Tough','आसान → कठिन'))],['1',lvName(1)],['2',lvName(2)],['3',lvName(3)]],tSel.diff,'diff');
+  const full=tSel.sec=='full';$('#tN').parentElement&&[$('#tN'),$('#tTm')].forEach(e=>{e.previousElementSibling.classList.toggle('hide',full);e.classList.toggle('hide',full)});
+  if(!full){chipRow($('#tN'),[10,20,24,30,40,50].map(v=>[v,v]),tSel.n,'n');chipRow($('#tTm'),[3,5,6,8,10,12,15].map(v=>[v,v]),tSel.min,'min')}
+  $('#tNote').textContent=full?T(B('Real exam style: 5 sections one after another, each with instructions and its own timer. You cannot go back to a finished section.','असली परीक्षा जैसा: 5 सेक्शन एक के बाद एक, हर एक के निर्देश और अलग टाइमर। पूरा हुआ सेक्शन दोबारा नहीं खुलेगा।')):(secById(tSel.sec).sets?T(B('Memorising time is extra and the test timer pauses during it.','याद करने का समय अलग है, उस दौरान टेस्ट टाइमर रुका रहता है।')):'')}
+$('#tStart').onclick=()=>startRun(tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min}]);
+$('#fullBtn').onclick=()=>startRun(SECS.map(s=>({sec:s.id,diff:'mix',n:s.q,min:s.min})));
+
+// ---------- theory ----------
+const TH={
+mem:B(`<h2>Memory Test</h2><p>Checks how quickly you can store information and recall it a little later — a loco pilot must remember signals, speed limits and caution orders.</p>
+<h3>Common formats</h3><ul><li><b>Picture–number combination:</b> symbols each paired with a number; later you are asked which number went with which picture.</li><li><b>Table / chart memory:</b> train numbers, stations, platforms.</li><li><b>Study the map / grid:</b> letters, signals or buildings at positions; later you recall what was where.</li></ul>
+<h3>How the exam runs</h3><p>Instructions → fixed memorising time (no notes, no going back) → question time.</p>
+<h3>Method</h3><ul><li>Break into chunks of 3–4 items and read row by row.</li><li>Make a quick link: ☂ 47 → "umbrella, 4 o'clock rain, 7 drops".</li><li>Say numbers in your head in pairs ("forty-seven").</li><li>In questions, answer the ones you are sure of first; no negative marking, so never leave a blank.</li></ul>`,
+`<h2>स्मृति परीक्षण (Memory Test)</h2><p>यह जाँचता है कि आप जानकारी कितनी जल्दी याद करके थोड़ी देर बाद दोबारा याद कर सकते हैं — लोको पायलट को सिग्नल, गति सीमा और सावधानी आदेश याद रखने होते हैं।</p>
+<h3>मुख्य प्रकार</h3><ul><li><b>चित्र–संख्या संयोजन:</b> हर चिह्न के साथ एक संख्या; बाद में पूछा जाता है कि कौन सी संख्या किस चित्र के साथ थी।</li><li><b>तालिका / चार्ट स्मृति:</b> गाड़ी संख्या, स्टेशन, प्लेटफ़ॉर्म।</li><li><b>नक्शा / ग्रिड:</b> अक्षर, सिग्नल या इमारतें किस जगह थीं।</li></ul>
+<h3>परीक्षा में क्रम</h3><p>निर्देश → याद करने का तय समय (नोट्स नहीं, वापस नहीं) → प्रश्न का समय।</p>
+<h3>तरीका</h3><ul><li>3–4 चीज़ों के समूह बनाएँ, पंक्ति-दर-पंक्ति पढ़ें।</li><li>जल्दी जोड़ बनाएँ: ☂ 47 → "छाता, 4 बजे बारिश, 7 बूँदें"।</li><li>संख्याओं को जोड़े में मन में बोलें ("सैंतालीस")।</li><li>पहले पक्के उत्तर दें; नकारात्मक अंक नहीं हैं, इसलिए कोई प्रश्न खाली न छोड़ें।</li></ul>`),
+fd:B(`<h2>Following Directions Test</h2><p>Checks whether you can read an instruction once and carry it out exactly — like following a caution order or a shunting instruction.</p>
+<h3>Common formats</h3><ul><li>Pick letters at given positions of a word, sometimes reversed.</li><li>Row–column tables: start at a cell, move right/down/left/up.</li><li>Turning directions: north, east, south, west.</li><li>Rule-based changes to a number.</li></ul>
+<h3>Method</h3><ul><li>Read the full instruction first, then do it step by step.</li><li>Rows go across (R1, R2…), columns go down (C1, C2…).</li><li>Right turn = clockwise: N → E → S → W. 180° = opposite.</li><li>Watch the words "in that order", "then reverse", "starting from".</li></ul>`,
+`<h2>निर्देश पालन परीक्षण (Following Directions)</h2><p>यह जाँचता है कि आप निर्देश एक बार पढ़कर उसे बिल्कुल सही लागू कर सकते हैं — जैसे सावधानी आदेश या शंटिंग निर्देश।</p>
+<h3>मुख्य प्रकार</h3><ul><li>शब्द के दिए गए क्रमांक के अक्षर चुनना, कभी-कभी उल्टा।</li><li>पंक्ति–स्तंभ तालिका: किसी खाने से शुरू करके दाएँ/नीचे/बाएँ/ऊपर जाना।</li><li>दिशा मुड़ना: उत्तर, पूर्व, दक्षिण, पश्चिम।</li><li>नियम के अनुसार संख्या बदलना।</li></ul>
+<h3>तरीका</h3><ul><li>पहले पूरा निर्देश पढ़ें, फिर कदम-दर-कदम करें।</li><li>पंक्ति (R) आड़ी होती है, स्तंभ (C) खड़ा।</li><li>दाएँ मुड़ना = घड़ी की दिशा: उ → पू → द → प। 180° = उल्टी दिशा।</li><li>"इसी क्रम में", "फिर उल्टा", "से शुरू करके" जैसे शब्दों पर ध्यान दें।</li></ul>`),
+dp:B(`<h2>Depth Perception Test</h2><p>Checks how well you judge 3-D shapes and distances from a flat drawing — needed to judge distance to signals and other trains.</p>
+<h3>Common formats</h3><ul><li><b>Brick / block test:</b> count the blocks, or count how many blocks a lettered block touches.</li><li><b>Hidden blocks:</b> blocks you cannot see but that must exist to hold up the visible ones.</li><li>Which lettered block touches the most blocks.</li></ul>
+<h3>Method</h3><ul><li>Count column by column from back to front; a block on top needs blocks under it.</li><li>For "touching", check six sides: top, bottom, left, right, front, back — only faces that meet count.</li><li>In the real exam bricks can be of different sizes; this app practises with equal cubes to build the habit.</li></ul>`,
+`<h2>गहराई बोध परीक्षण (Depth Perception)</h2><p>यह जाँचता है कि आप सपाट चित्र से 3-D आकार और दूरी कितनी अच्छी तरह समझते हैं — सिग्नल और दूसरी गाड़ियों की दूरी आँकने के लिए ज़रूरी।</p>
+<h3>मुख्य प्रकार</h3><ul><li><b>ईंट / ब्लॉक टेस्ट:</b> ब्लॉक गिनना, या अक्षर वाला ब्लॉक कितने ब्लॉकों को छूता है।</li><li><b>छिपे ब्लॉक:</b> जो दिखते नहीं, पर ऊपर वालों को सहारा देने के लिए होने ही चाहिए।</li><li>कौन सा अक्षर वाला ब्लॉक सबसे ज़्यादा ब्लॉकों को छूता है।</li></ul>
+<h3>तरीका</h3><ul><li>पीछे से आगे स्तंभ-दर-स्तंभ गिनें; ऊपर रखे ब्लॉक के नीचे ब्लॉक होंगे।</li><li>"छूना" के लिए छह तरफ़ देखें: ऊपर, नीचे, बाएँ, दाएँ, आगे, पीछे — सिर्फ़ सतह से सतह का संपर्क गिनें।</li><li>असली परीक्षा में ईंटें अलग-अलग आकार की हो सकती हैं; यह ऐप आदत बनाने के लिए बराबर घनों से अभ्यास कराता है।</li></ul>`),
+cn:B(`<h2>Concentration Test</h2><p>Checks attention to small details under time pressure — reading a meter, a number or a caution notice without mistakes.</p>
+<h3>Common formats</h3><ul><li>Same / different number pairs (Yes/No).</li><li>Count how many times a digit appears (e.g. "digits having 6").</li><li>Count a letter in a long row; how many pairs are exactly the same.</li></ul>
+<h3>Method</h3><ul><li>Compare in chunks of 2–3 digits from the left; stop at the first difference.</li><li>For counting, move your eye group by group (groups of five) and keep a finger count.</li><li>There are many questions and little time — accuracy first, then speed.</li></ul>`,
+`<h2>एकाग्रता परीक्षण (Concentration)</h2><p>यह समय के दबाव में छोटी-छोटी बातों पर ध्यान जाँचता है — मीटर, संख्या या सावधानी नोटिस बिना गलती पढ़ना।</p>
+<h3>मुख्य प्रकार</h3><ul><li>समान / भिन्न संख्या जोड़े (हाँ/नहीं)।</li><li>कोई अंक कितनी बार आया (जैसे "6 वाले अंक")।</li><li>लंबी पंक्ति में अक्षर गिनना; कितने जोड़े बिल्कुल समान हैं।</li></ul>
+<h3>तरीका</h3><ul><li>बाएँ से 2–3 अंकों के टुकड़ों में मिलाएँ; पहला अंतर मिलते ही रुकें।</li><li>गिनती के लिए पाँच-पाँच के समूह में आँख चलाएँ और उँगली पर गिनें।</li><li>प्रश्न बहुत और समय कम — पहले सटीकता, फिर गति।</li></ul>`),
+ps:B(`<h2>Perceptual Speed Test</h2><p>Checks how fast you recognise an identical shape among similar ones — like spotting a signal aspect quickly.</p>
+<h3>Common formats</h3><ul><li>Find the figure exactly the same as the given one among five options; rotation is allowed, mirror image is a different figure.</li><li>Find the exact copy of a group of symbols.</li></ul>
+<h3>Method</h3><ul><li>Pick one distinctive feature (a long spike, a sharp corner, the black dot) and follow it clockwise.</li><li>A mirror image reverses the clockwise order — that is the most common trap.</li><li>For symbol groups compare first, middle and last characters, then the rest.</li></ul>`,
+`<h2>अवबोधन गति परीक्षण (Perceptual Speed)</h2><p>यह जाँचता है कि आप मिलती-जुलती आकृतियों में से हूबहू आकृति कितनी जल्दी पहचानते हैं — जैसे सिग्नल का संकेत तुरंत पहचानना।</p>
+<h3>मुख्य प्रकार</h3><ul><li>पाँच विकल्पों में से दी गई आकृति जैसी आकृति खोजना; घुमाना मान्य है, दर्पण-प्रतिबिंब अलग आकृति है।</li><li>चिह्नों के समूह की हूबहू प्रति खोजना।</li></ul>
+<h3>तरीका</h3><ul><li>एक खास पहचान चुनें (लंबी नोक, नुकीला कोना, काला बिंदु) और उसे घड़ी की दिशा में देखें।</li><li>दर्पण-प्रतिबिंब में घड़ी की दिशा का क्रम उल्टा हो जाता है — यही सबसे आम जाल है।</li><li>चिह्न समूह में पहले, बीच और आख़िरी चिह्न मिलाएँ, फिर बाकी।</li></ul>`)};
+let stTab='mem',demo=null,demoAns=null;
+function drawStudy(){$('#sTabs').innerHTML=SECS.map(s=>`<button class="chip${s.id==stTab?' on':''}" data-s="${s.id}">${esc(T(s.sh))}</button>`).join('');$('#sBody').innerHTML=T(TH[stTab]);
+  if(!demo||demo.sec!=stTab){const S=secById(stTab);const l=2;if(S.sets){const st=pick(S.sets)(l);demo={sec:stTab,memo:st.memo,q:finalize(st.qs[0],l)}}else demo={sec:stTab,q:finalize(pick(S.gens)(l),l)};demoAns=null}
+  const q=demo.q;$('#sDemo').innerHTML=`<h3 style="font-size:17px">${T(B('Try a sample question','एक नमूना प्रश्न हल करें'))}</h3>${demo.memo?`<p class="small">${esc(T(demo.memo.title))}</p><div class="fig">${T(demo.memo.html)}</div>`:''}<div class="qt" style="font-size:16px">${esc(T(q.q))}</div>${figHTML(q)}<div class="${q.oh?'figopts':''}">${optsHTML(q,demoAns,demoAns!=null)}</div>${demoAns!=null?`<div class="rv ${demoAns==q.a?'ok':'bad'}"><div class="x">${esc(T(q.x))}</div></div>`:''}<div class="row" style="margin-top:12px"><button class="btn ghost" id="newDemo">${T(B('Another question','दूसरा प्रश्न'))}</button></div>`}
+$('#sTabs').onclick=e=>{const b=e.target.closest('.chip');if(b){stTab=b.dataset.s;demo=null;drawStudy()}};
+$('#sDemo').onclick=e=>{const o=e.target.closest('.opt');if(o&&demoAns==null){demoAns=+o.dataset.o;drawStudy()}if(e.target.id=='newDemo'){demo=null;drawStudy()}};
+
+// ---------- render helpers ----------
+function figHTML(q){let h='';if(q.img)h+=`<div class="fig"><img src="${esc(q.img)}" alt=""></div>`;if(q.fig)h+=`<div class="fig">${q.fig}</div>`;return h}
+function optText(q,o){return q.oh?o:(q.custom?esc(T(o)):(typeof o=='string'?o:esc(T(o))))}
+function optsHTML(q,chosen,reveal){const L5='ABCDE';return q.ord.map((oi,k)=>{let c='opt';if(reveal){if(oi==q.a)c+=' ok';else if(oi==chosen)c+=' bad'}else if(oi===chosen)c+=' sel';
+  return `<button class="${c}" data-o="${oi}"${reveal?' disabled':''}><span class="bub">${L5[k]}</span><span class="ot${q.mono||q.big?' mono':''}" style="${q.mono||q.big?'font-size:20px':''}">${optText(q,q.o[oi])}</span></button>`}).join('')}
+
+// ---------- exam engine ----------
+let RUN=null,tick=null,last=0;
+function startRun(cfgs){if(!prof.nm){go('home');$('#nm').focus();return}RUN={cfgs,idx:0,results:[],t0:Date.now(),full:cfgs.length>1};$('#shell').classList.add('hide');$('#exam').classList.remove('hide');openSection()}
+function phase(p){['xInst','xMemo','xQ','xRes'].forEach(id=>$('#'+id).classList.toggle('hide',id!=p));scrollTo(0,0)}
+function openSection(){const c=RUN.cfgs[RUN.idx],S=secById(c.sec);RUN.cur={...c,list:buildSec(c.sec,c.diff,c.n),i:0,ans:{},mark:new Set(),vis:new Set(),left:c.min*60,shown:new Set(),ph:'inst',instLeft:RUN.full?120:60};
+  $('#xT').textContent=`${RUN.full?`${RUN.idx+1}/5 · `:''}${T(S.n)}`;drawInst();phase('xInst');startTick()}
+function drawInst(){const c=RUN.cur,S=secById(c.sec);
+  $('#xInst').innerHTML=`<h2>${T(B('Instructions','निर्देश'))} — ${esc(T(S.n))}</h2>
+  <ul><li>${T(B(`Questions: ${c.list.length}`,`प्रश्न: ${c.list.length}`))}</li><li>${T(B(`Test time: ${c.min} minutes`,`टेस्ट समय: ${c.min} मिनट`))}</li>${S.sets?`<li>${T(B('Before each set you get a memorising screen with its own countdown. You cannot see it again.','हर सेट से पहले याद करने की स्क्रीन आएगी, उसका अलग टाइमर होगा। वह दोबारा नहीं दिखेगी।'))}</li>`:''}<li>${T(B('No negative marking.','कोई नकारात्मक अंकन नहीं।'))}</li><li>${T(B('Use हिं / EN at the top to switch language anytime.','भाषा बदलने के लिए ऊपर हिं / EN दबाएँ।'))}</li>${RUN.full?`<li>${T(B('After you submit this section you cannot come back to it.','यह सेक्शन सबमिट करने के बाद आप वापस नहीं आ सकेंगे।'))}</li>`:''}</ul>
+  <div class="theory small" style="margin-top:8px">${T(TH[c.sec]).replace(/<h2>.*?<\/h2>/,'').split('<h3>')[0]}</div>
+  <p class="small">${T(B('Test starts automatically when the instruction time ends.','निर्देश समय खत्म होते ही टेस्ट अपने आप शुरू होगा।'))} <b id="instT"></b></p>
+  <div class="row"><button class="btn" id="instGo">${T(B('I am ready — start','मैं तैयार हूँ — शुरू करें'))}</button></div>`;
+  $('#instGo').onclick=beginQuestions;updTimer()}
+function beginQuestions(){RUN.cur.ph='q';gotoQ(0)}
+function gotoQ(i){const c=RUN.cur;c.i=i;const q=c.list[i];if(q.memoRef&&!c.shown.has(q.memoRef.id)){showMemo(q.memoRef);return}c.ph='q';c.vis.add(i);phase('xQ');drawQ();updTimer()}
+function showMemo(m){const c=RUN.cur;c.shown.add(m.id);c.ph='memo';c.memoLeft=m.sec;c.memoNow=m;drawMemo();phase('xMemo')}
+function drawMemo(){const c=RUN.cur,m=c.memoNow;$('#xMemo').innerHTML=`<p class="small">${T(B('Memorise — this will not be shown again','याद करें — यह दोबारा नहीं दिखेगा'))}</p><div class="big" id="memoT">${Math.ceil(c.memoLeft)}</div><h3 style="margin:8px 0">${esc(T(m.title))}</h3><div class="fig">${T(m.html)}</div>`}
+function drawQ(){const c=RUN.cur,q=c.list[c.i],ch=c.ans[c.i];
+  $('#qno').textContent=`${T(B('Question','प्रश्न'))} ${c.i+1} / ${c.list.length}`;$('#qlv').textContent=lvName(q.lv)+(q.custom?' · ★':'');
+  $('#qt').textContent=T(q.q);$('#qfig').innerHTML=figHTML(q);
+  $('#opts').className=q.oh?'figopts':'';$('#opts').innerHTML=optsHTML(q,ch,false);
+  $('#prev').disabled=c.i==0;$('#mark').textContent=c.mark.has(c.i)?T(B('Unmark','अनमार्क')):T(UI.mark);
+  $('#next').textContent=c.i==c.list.length-1?T(B('Save','सेव')):T(UI.next);
+  $('#pbar').style.width=(Object.keys(c.ans).length/c.list.length*100)+'%';
+  $('#pal').innerHTML=c.list.map((_,k)=>`<button data-k="${k}" class="${c.ans[k]!==undefined?'a':c.vis.has(k)?'v':''}${c.mark.has(k)?' m':''}${k==c.i?' cur':''}">${k+1}</button>`).join('')}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||!RUN)return;RUN.cur.ans[RUN.cur.i]=+b.dataset.o;drawQ()});
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)gotoQ(+b.dataset.k)});
+$('#prev').onclick=()=>{const c=RUN.cur;if(c.i>0){c.i--;c.vis.add(c.i);drawQ()}};
+$('#next').onclick=()=>{const c=RUN.cur;if(c.i<c.list.length-1)gotoQ(c.i+1);else confirmSub()};
+$('#clr').onclick=()=>{delete RUN.cur.ans[RUN.cur.i];drawQ()};
+$('#mark').onclick=()=>{const c=RUN.cur;c.mark.has(c.i)?c.mark.delete(c.i):c.mark.add(c.i);drawQ()};
+$('#subSec').onclick=()=>confirmSub();
+function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide')}const closeSheet=()=>$('#sheet').classList.add('hide');
+function confirmSub(){const c=RUN.cur,a=Object.keys(c.ans).length;sheet(`<h2>${T(B('Submit this section?','यह सेक्शन सबमिट करें?'))}</h2><div class="kv"><span>${T(B('Answered','उत्तर दिए'))}</span><b>${a}</b></div><div class="kv"><span>${T(B('Not answered','उत्तर नहीं दिए'))}</span><b>${c.list.length-a}</b></div><div class="row" style="margin-top:12px"><button class="btn ghost" id="shNo">${T(B('Back','वापस'))}</button><button class="btn red" id="shYes">${T(B('Submit','सबमिट'))}</button></div>`);
+  $('#shNo').onclick=closeSheet;$('#shYes').onclick=()=>{closeSheet();endSection(false)}}
+$('#quit').onclick=()=>{sheet(`<h2>${T(B('Exit test?','टेस्ट छोड़ें?'))}</h2><p>${T(B('Answers of this test will not be saved.','इस टेस्ट के उत्तर सेव नहीं होंगे।'))}</p><div class="row"><button class="btn ghost" id="shNo">${T(B('Continue','जारी रखें'))}</button><button class="btn red" id="shYes">${T(B('Exit','छोड़ें'))}</button></div>`);$('#shNo').onclick=closeSheet;$('#shYes').onclick=()=>{closeSheet();stopTick();RUN=null;$('#exam').classList.add('hide');$('#shell').classList.remove('hide');go('home')}};
+function startTick(){stopTick();last=Date.now();tick=setInterval(onTick,250)}function stopTick(){clearInterval(tick)}
+function onTick(){if(!RUN||!RUN.cur)return;const now=Date.now(),dt=(now-last)/1000;last=now;const c=RUN.cur;
+  if(c.ph=='inst'){c.instLeft-=dt;if(c.instLeft<=0)beginQuestions()}
+  else if(c.ph=='memo'){c.memoLeft-=dt;const e=$('#memoT');if(e)e.textContent=Math.max(0,Math.ceil(c.memoLeft));if(c.memoLeft<=0){c.ph='q';c.vis.add(c.i);phase('xQ');drawQ()}}
+  else if(c.ph=='q'){c.left-=dt;if(c.left<=0){c.left=0;updTimer();endSection(true);return}}updTimer()}
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+function updTimer(){const c=RUN&&RUN.cur;if(!c)return;const v=c.ph=='inst'?c.instLeft:c.ph=='memo'?c.memoLeft:c.left;$('#timer').textContent=fmtT(v);$('#timer').classList.toggle('low',c.ph=='q'&&c.left<=60);const it=$('#instT');if(it)it.textContent=fmtT(c.instLeft)}
+function endSection(auto){const c=RUN.cur;if(!c||c.ph=='done')return;c.ph='done';let ok=0,bad=0;c.list.forEach((q,i)=>{const a=c.ans[i];if(a===undefined)return;a==q.a?ok++:bad++;if(q.custom)seen.add(q.id)});LS.set('seen',[...seen]);
+  RUN.results.push({sec:c.sec,n:c.list.length,ok,bad,used:Math.round(c.min*60-c.left),min:c.min,auto,list:c.list,ans:c.ans});
+  if(RUN.idx<RUN.cfgs.length-1){RUN.idx++;sheet(`<h2>${auto?T(B('Time over — section submitted','समय समाप्त — सेक्शन सबमिट हुआ')):T(B('Section submitted','सेक्शन सबमिट हुआ'))}</h2><p>${T(B('Next','अगला'))}: <b>${esc(T(secById(RUN.cfgs[RUN.idx].sec).n))}</b></p><div class="row"><button class="btn" id="shYes">${T(B('Continue','आगे बढ़ें'))}</button></div>`);$('#shYes').onclick=()=>{closeSheet();openSection()};RUN.cur=null;return}
+  stopTick();showFinal()}
+function showFinal(){const R=RUN.results,tot=R.reduce((a,r)=>a+r.n,0),ok=R.reduce((a,r)=>a+r.ok,0),att=R.reduce((a,r)=>a+r.ok+r.bad,0);
+  const rec={d:new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),full:RUN.full,secs:R.map(r=>({sec:r.sec,n:r.n,ok:r.ok,bad:r.bad,used:r.used}))};hist.unshift(rec);hist=hist.slice(0,40);LS.set('hist',hist);
+  $('#xT').textContent=T(B('Result','परिणाम'));$('#timer').textContent='✓';
+  $('#xRes').innerHTML=`<div class="card"><p class="small">${esc(prof.nm)} · ${rec.d}</p><div style="display:flex;align-items:end;gap:12px;margin-top:6px"><div class="score">${ok}/${tot}</div><div class="small">${T(B('correct','सही'))} · ${att?Math.round(ok/att*100):0}% ${T(B('accuracy','सटीकता'))}</div></div>
+   <div class="bars">${R.map(r=>{const p=r.n?Math.round(r.ok/r.n*100):0;return `<div class="b"><div class="t"><span>${esc(T(secById(r.sec).n))}</span><b>${r.ok}/${r.n} · ${p}%</b></div><div class="tr"><i class="${p>=70?'g':p<45?'r':''}" style="width:${p}%"></i></div><div class="small">${T(B('Attempted','प्रयास'))} ${r.ok+r.bad} · ${T(B('Wrong','गलत'))} ${r.bad} · ${T(B('Time','समय'))} ${fmtT(r.used)} / ${r.min}:00${r.auto?' · ⏱':''}</div></div>`}).join('')}</div>
+   <p class="small" style="margin-top:12px">${T(B('Target for safety: 70%+ correct in every battery. The real T-score depends on all candidates.','सुरक्षित लक्ष्य: हर बैटरी में 70%+ सही। असली T-score सभी उम्मीदवारों पर निर्भर करता है।'))}</p>
+   <div class="row" style="margin-top:10px"><button class="btn" id="again">${T(B('New test (same settings)','नया टेस्ट (वही सेटिंग)'))}</button><button class="btn ghost" id="toHome">${T(B('Home','होम'))}</button></div></div>
+   <div class="card"><h2>${T(B('Solutions','हल'))}</h2><div class="chips" id="flt" style="margin-top:8px"><button class="chip on" data-f="all">${T(B('All','सब'))}</button><button class="chip" data-f="bad">${T(B('Wrong','गलत'))}</button><button class="chip" data-f="sk">${T(B('Skipped','छोड़े'))}</button></div><div id="sols"></div></div>`;
+  drawSols('all');phase('xRes');
+  $('#flt').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#flt .chip').forEach(x=>x.classList.toggle('on',x==b));drawSols(b.dataset.f)};
+  $('#again').onclick=()=>{const c=RUN.cfgs;startRun(c)};$('#toHome').onclick=()=>{RUN=null;$('#exam').classList.add('hide');$('#shell').classList.remove('hide');go('results')}}
+function drawSols(f){let h='';RUN.results.forEach(r=>{h+=`<h3 style="margin-top:16px;font-size:17px">${esc(T(secById(r.sec).n))}</h3>`;const memoShown=new Set();
+  r.list.forEach((q,i)=>{const a=r.ans[i],st=a===undefined?'sk':a==q.a?'ok':'bad';if(f!='all'&&f!=st)return;let m='';if(q.memoRef&&!memoShown.has(q.memoRef.id)){memoShown.add(q.memoRef.id);m=`<details><summary class="small">${T(B('Show the memorised screen','याद करने वाली स्क्रीन देखें'))}</summary><div class="fig">${T(q.memoRef.html)}</div></details>`}
+    h+=`<div class="rv ${st}">${m}<p><b>Q${i+1}.</b> ${esc(T(q.q))} <span class="tag">${lvName(q.lv)}</span></p>${figHTML(q)}<div class="${q.oh?'figopts':''}">${optsHTML(q,a,true)}</div>${a===undefined?`<p class="m">${T(B('Not answered','उत्तर नहीं दिया'))}</p>`:''}<div class="x">${esc(T(q.x))}</div></div>`})});
+  $('#sols').innerHTML=h||`<p class="small">—</p>`}
+
+// ---------- results page ----------
+function drawResults(){$('#resList').innerHTML=hist.length?hist.map(h=>{const ok=h.secs.reduce((a,s)=>a+s.ok,0),n=h.secs.reduce((a,s)=>a+s.n,0);return `<div class="item"><div><p><b>${h.full?T(B('Full mock','पूरा मॉक')):esc(T(secById(h.secs[0].sec).n))}</b></p><p class="small">${esc(h.d)} · ${h.secs.map(s=>`${T(secById(s.sec).sh)} ${s.n?Math.round(s.ok/s.n*100):0}%`).join(' · ')}</p></div><b>${ok}/${n}</b></div>`}).join(''):`<p class="small">${T(B('No tests yet. Start a mock from Home.','अभी कोई टेस्ट नहीं। होम से मॉक शुरू करें।'))}</p>`}
+let chArm=false;$('#clearHist').onclick=()=>{if(!chArm){chArm=true;$('#clearHist').textContent=T(B('Tap again to confirm','पक्का करने के लिए फिर दबाएँ'));return}chArm=false;hist=[];LS.set('hist',hist);refresh()};
+
+// ---------- admin ----------
+const work=()=>{if(!WORK)WORK=JSON.parse(JSON.stringify(PUB));return WORK};const saveWork=()=>{WORK.updated=new Date().toISOString();LS.set('work',WORK);refresh()};
+let admTab='one',imgData='';
+$('#aSec').innerHTML=SECS.map(s=>`<option value="${s.id}">${esc(s.n.en)} / ${esc(s.n.hi)}</option>`).join('');
+$('#aOpts').innerHTML=[0,1,2,3,4].map(k=>`<div class="orow"><input type="radio" name="aA" value="${k}" aria-label="${'ABCDE'[k]}"><input type="text" id="aO${k}" placeholder="Option ${'ABCDE'[k]}${k==4?' (optional)':''}"></div>`).join('');
+function admDraw(){const d=DATA();$('#admState').innerHTML=!pubLoaded?'<b>Ruko:</b> published data load nahi hua — internet on karke dobara kholo.':dirty()?`<b>Draft:</b> ${d.questions.length} sawal, ${d.pdfs.length} PDF — abhi sirf is phone pe. <b>Publish</b> karo.`:`Published: ${d.questions.length} aapke sawal, ${d.pdfs.length} PDF.`;
+  $$('#admTabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.t2==admTab));$$('#adm [data-p2]').forEach(c=>c.classList.toggle('hide',c.dataset.p2!=admTab));
+  if(admTab=='list')$('#lList').innerHTML=(d.questions.map(q=>`<div class="item"><div><p><b>${esc(secById(q.sec).n.en)}</b> · ${esc(q.q.en)}</p><p class="small">Sahi: ${esc(q.o[q.a])}${q.img?' · 🖼':''}</p></div><button class="btn ghost" data-del="${esc(q.id)}">Hatao</button></div>`).join('')+d.pdfs.map(p=>`<div class="item"><div><p><b>PDF</b> · ${esc(p.title)}</p><p class="small">${esc(p.file)}</p></div><button class="btn ghost" data-delp="${esc(p.id)}">Hatao</button></div>`).join(''))||'<p class="small">Abhi kuch nahi.</p>';
+  if(admTab=='pub')$('#pubInfo').innerHTML=`Is file mein: <b>${d.questions.length}</b> sawal, <b>${d.pdfs.length}</b> PDF.${dirty()?'':' (Koi naya badlav nahi.)'}`}
+$('#admTabs').onclick=e=>{const b=e.target.closest('.chip');if(b){admTab=b.dataset.t2;admDraw()}};
+function route(){if(location.hash=='#admin'){$('#shell').classList.add('hide');$('#adm').classList.remove('hide');admDraw();scrollTo(0,0)}else if(!$('#adm').classList.contains('hide')){$('#adm').classList.add('hide');$('#shell').classList.remove('hide')}}
+addEventListener('hashchange',route);$('#admBack').onclick=()=>{history.replaceState(null,'',location.pathname);route();go('about')};
+$('#aImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);imgData=cv.toDataURL('image/jpeg',.72);$('#aImgP').innerHTML=`<img src="${imgData}" style="max-width:160px;border-radius:8px;margin-top:6px"> ${Math.round(imgData.length/1024)} KB`;URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
+$('#aAdd').onclick=()=>{const e=$('#aErr');e.style.color='';const o=[0,1,2,3,4].map(k=>$('#aO'+k).value.trim()).filter(Boolean),r=document.querySelector('input[name=aA]:checked');
+  if(!$('#aQen').value.trim()&&!$('#aQhi').value.trim()){e.textContent='Sawal likho.';return}if(o.length<2){e.textContent='Kam se kam 2 options bharo.';return}if(!r||!$('#aO'+r.value).value.trim()){e.textContent='Sahi option ka gol dabao (bhare hue option pe).';return}
+  const ai=[0,1,2,3,4].filter(k=>$('#aO'+k).value.trim()).indexOf(+r.value);
+  const q=cleanQ({sec:$('#aSec').value,lv:$('#aLv').value,q:{en:$('#aQen').value,hi:$('#aQhi').value},img:imgData,o,a:ai,x:{en:$('#aXen').value,hi:$('#aXhi').value}});if(!q){e.textContent='Kuch galat hai.';return}
+  work().questions.push(q);saveWork();['aQen','aQhi','aXen','aXhi','aO0','aO1','aO2','aO3','aO4'].forEach(k=>$('#'+k).value='');$('#aImg').value='';imgData='';$('#aImgP').textContent='';r.checked=false;e.style.color='var(--ok)';e.textContent='Sawal save ho gaya ✓';admDraw()};
+function parseBulk(txt){const out=[],bad=[];let sec='fd',lv=2;txt.replace(/\r/g,'').split(/\n\s*\n/).forEach((b,bi)=>{if(!b.trim())return;let q='',qh='',opts=[],ans=null,sol='',solh='',cur=null;
+  b.split('\n').forEach(line=>{const l=line.trim();if(!l)return;let m;
+    if(m=l.match(/^section\s*[:：-]\s*(\w+)/i)){const v=m[1].toLowerCase();const f=SECS.find(s=>s.id==v||s.n.en.toLowerCase().startsWith(v));if(f)sec=f.id;cur=null}
+    else if(m=l.match(/^level\s*[:：-]\s*([123])/i)){lv=+m[1];cur=null}
+    else if(m=l.match(/^(?:qh|प्रश्न)\s*[:：.]\s*(.*)$/i)){qh=m[1];cur='qh'}
+    else if(m=l.match(/^(?:q(?:uestion)?|\d+)\s*[:：.)]\s*(.*)$/i)){q=m[1];cur='q'}
+    else if(m=l.match(/^\(?([A-Ea-e])\s*[\)\.:：]\s*(.*)$/)){opts['ABCDE'.indexOf(m[1].toUpperCase())]=m[2].trim();cur=null}
+    else if(m=l.match(/^(?:ans(?:wer)?|उत्तर)\s*[:：\-]?\s*\(?([A-Ea-e1-5])\)?\s*$/i)){const c=m[1].toUpperCase();ans=/\d/.test(c)?+c-1:'ABCDE'.indexOf(c);cur=null}
+    else if(m=l.match(/^(?:solh|हल)\s*[:：\-]\s*(.*)$/i)){solh=m[1];cur='sh'}
+    else if(m=l.match(/^(?:sol(?:ution)?|exp(?:lanation)?)\s*[:：\-]\s*(.*)$/i)){sol=m[1];cur='s'}
+    else if(cur=='q')q+='\n'+l;else if(cur=='qh')qh+='\n'+l;else if(cur=='s')sol+='\n'+l;else if(cur=='sh')solh+='\n'+l;else if(!q){q=l;cur='q'}});
+  const full=[];for(let k=0;k<5;k++)if(opts[k])full.push(opts[k]);else break;const r=cleanQ({sec,lv,q:{en:q,hi:qh},o:full,a:ans,x:{en:sol,hi:solh}});if(r&&ans<full.length)out.push(r);else bad.push(bi+1)});return{out,bad}}
+$('#bAdd').onclick=()=>{const {out,bad}=parseBulk($('#bTxt').value),m=$('#bMsg');if(out.length){work().questions.push(...out);saveWork();$('#bTxt').value=''}m.className=out.length?'okm':'err';m.textContent=`${out.length} sawal add hue.`+(bad.length?` ${bad.length} format galat hone se chhoote (number: ${bad.slice(0,15).join(', ')}).`:'');admDraw()};
+$('#fAdd').onclick=()=>{const t=$('#fT').value.trim(),f=$('#fF').value.trim(),m=$('#fMsg');const p=cleanData({pdfs:[{title:t,file:f}]}).pdfs[0];if(!p){m.className='err';m.textContent='Title likho aur file naam .pdf pe khatam ho (bina space), ya https link do.';return}work().pdfs.push(p);saveWork();$('#fT').value='';$('#fF').value='';m.className='okm';m.textContent='PDF save hua ✓ — ab Publish karo.';admDraw()};
+let delArm=null;$('#lList').onclick=e=>{const b=e.target.closest('[data-del],[data-delp]');if(!b)return;if(delArm!==b){if(delArm)delArm.textContent='Hatao';delArm=b;b.textContent='Pakka?';return}delArm=null;if(b.dataset.del)work().questions=WORK.questions.filter(q=>q.id!=b.dataset.del);else work().pdfs=WORK.pdfs.filter(p=>p.id!=b.dataset.delp);saveWork();admDraw()};
+$('#pubDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...DATA(),v:1,updated:new Date().toISOString()})],{type:'application/json'}));a.download='data.json';document.body.appendChild(a);a.click();a.remove()};
+let rsArm=false;$('#pubReset').onclick=()=>{if(!rsArm){rsArm=true;$('#pubReset').textContent='Pakka? Draft mit jayega';return}rsArm=false;WORK=null;LS.set('work',null);$('#pubReset').textContent='Draft hatao';refresh()};
+
+// ---------- boot ----------
+addEventListener('beforeunload',e=>{if(RUN&&RUN.cur&&RUN.cur.ph!='done'){e.preventDefault();e.returnValue=''}});
+go('home');route();loadData();
+setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),400)},900);
+}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body></html>
