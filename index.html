@@ -363,7 +363,8 @@ const B=(en,hi)=>({en,hi});
 const ord=n=>n+(n%10==1&&n!=11?'st':n%10==2&&n!=12?'nd':n%10==3&&n!=13?'rd':'th');
 function fill(arr,ans,more,k=5){const o=[ans];for(const v of arr){if(o.length>=k)break;if(!o.some(x=>JSON.stringify(x)==JSON.stringify(v)))o.push(v)}let i=0;while(o.length<k&&i<200){const v=more(i++);if(!o.some(x=>JSON.stringify(x)==JSON.stringify(v)))o.push(v)}return o}
 const nums=(ans,k=5,step=1)=>fill(shuf([-2,-1,1,2,3,-3].map(d=>ans+d*step)).filter(v=>v>=0),ans,i=>ans+i+4,k);
-const LV=B(['','Easy','Moderate','Tough'],['','आसान','मध्यम','कठिन']);
+const LV=B(['','Easy','Moderate','Tough','Tough'],['','आसान','मध्यम','कठिन','कठिन']);
+const lvOk=(l,d)=>d=='mix'||(+d==4?l>=3:l==+d);
 const lvName=l=>T(LV)[l];
 
 // ---------- UI text ----------
@@ -392,7 +393,7 @@ function isoSVG(H,labels,s=34){const W=H.length,D=H[0].length,cubes=[];
   const P=(x,y,z)=>[(x-y)*.866*s,(x+y)*.5*s-z*s];let mnx=1e9,mny=1e9,mxx=-1e9,mxy=-1e9,out='';
   const poly=(pts,f)=>{const p=pts.map(q=>P(...q));p.forEach(([a,b])=>{mnx=Math.min(mnx,a);mxx=Math.max(mxx,a);mny=Math.min(mny,b);mxy=Math.max(mxy,b)});return `<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f}" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>`};
   for(const [x,y,z] of cubes){out+=poly([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],'#f4f6fa')+poly([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],'#8d99ab')+poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#c3cad6')}
-  for(const l of labels){const [a,b]=P(l.x+.5,l.y+.5,l.z+1);out+=`<text x="${a.toFixed(1)}" y="${(b+6).toFixed(1)}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${s*.55}" fill="#b91c1c">${l.t}</text>`}
+  for(const l of labels){const [a,b]=P(l.x+.5,l.y+.5,l.z+1);out+=`<text x="${a.toFixed(1)}" y="${b.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Archivo,sans-serif" font-weight="800" font-size="${(s*.42).toFixed(1)}" fill="#b91c1c" stroke="#fff" stroke-width="2.5" paint-order="stroke">${l.t}</text>`}
   const pad=8;return `<svg viewBox="${(mnx-pad).toFixed(0)} ${(mny-pad).toFixed(0)} ${(mxx-mnx+2*pad).toFixed(0)} ${(mxy-mny+2*pad).toFixed(0)}" width="${(mxx-mnx+2*pad).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`}
 function shapeSVG(pts,rot,mir,size=72){const c=Math.cos(rot),s=Math.sin(rot);const p=pts.map(([x,y])=>{x=mir?-x:x;return[x*c-y*s,x*s+y*c]});
   return `<svg viewBox="-1.25 -1.25 2.5 2.5" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><polygon points="${p.map(q=>q.map(v=>v.toFixed(3)).join(',')).join(' ')}" fill="#dbe4f5" stroke="#111827" stroke-width=".07" stroke-linejoin="round"/><circle cx="${p[0][0].toFixed(3)}" cy="${p[0][1].toFixed(3)}" r=".09" fill="#111827"/></svg>`}
@@ -405,19 +406,19 @@ const SYM=['★','●','▲','■','◆','✚','♥','♣','♠','☀︎','☂�
 const STN=[B('Patna','पटना'),B('Lucknow','लखनऊ'),B('Kanpur','कानपुर'),B('Prayagraj','प्रयागराज'),B('Varanasi','वाराणसी'),B('Gorakhpur','गोरखपुर'),B('Agra','आगरा'),B('Jhansi','झांसी'),B('Bhopal','भोपाल'),B('Nagpur','नागपुर'),B('Howrah','हावड़ा'),B('Asansol','आसनसोल'),B('Gaya','गया'),B('Itarsi','इटारसी'),B('Ajmer','अजमेर'),B('Jaipur','जयपुर'),B('Surat','सूरत'),B('Ratlam','रतलाम'),B('Bareilly','बरेली'),B('Mathura','मथुरा')];
 
 // MEMORY (sets): return {memo:{html,sec,title}, qs:[...]}
-function memPic(l){const n=[6,9,12][l-1],k=[4,6,8][l-1],sec=[60,45,40][l-1];const sy=shuf(SYM).slice(0,n);const nu=shuf(Array.from({length:89},(_,i)=>i+11)).slice(0,n);
+function memPic(l){const n=[6,9,12,15][l-1],k=[4,6,8,10][l-1],sec=[60,45,40,35][l-1];const sy=shuf(SYM).slice(0,n);const nu=shuf(Array.from({length:89},(_,i)=>i+11)).slice(0,n);
   const html=`<div class="mgrid">${sy.map((s,i)=>`<div><div class="sy">${s}</div><div class="nu">${nu[i]}</div></div>`).join('')}</div>`;
   const qs=shuf(sy.map((s,i)=>i)).slice(0,k).map(i=>{if(rnd(0,2)){const near=l==3?[nu[i]+1,nu[i]-1,+String(nu[i]).split('').reverse().join('')]:[];return{q:B(`Which number was shown with the symbol ${sy[i]} ?`,`चिह्न ${sy[i]} के साथ कौन सी संख्या दिखाई गई थी?`),o:fill(shuf(near.concat(nu.filter((_,j)=>j!=i))),nu[i],t=>nu[i]+t+5).map(String),x:B(`${sy[i]} was paired with ${nu[i]}.`,`${sy[i]} के साथ ${nu[i]} था।`)}}
     return{q:B(`Which symbol was shown with the number ${nu[i]}?`,`संख्या ${nu[i]} के साथ कौन सा चिह्न था?`),o:fill(shuf(sy.filter((_,j)=>j!=i)),sy[i],t=>SYM[t%SYM.length]),x:B(`${nu[i]} was paired with ${sy[i]}.`,`${nu[i]} के साथ ${sy[i]} था।`),big:1}});
   return{memo:{html,sec,title:B('Remember each symbol with its number','हर चिह्न को उसकी संख्या के साथ याद रखें')},qs}}
-function memTrain(l){const n=[5,7,9][l-1],k=[4,6,8][l-1],sec=[60,50,45][l-1];const st=shuf(STN).slice(0,n);const tr=shuf(Array.from({length:900},(_,i)=>12000+i*7+rnd(0,6))).slice(0,n);const pf=st.map(()=>rnd(1,12));
+function memTrain(l){const n=[5,7,9,11][l-1],k=[4,6,8,10][l-1],sec=[60,50,45,40][l-1];const st=shuf(STN).slice(0,n);const tr=shuf(Array.from({length:900},(_,i)=>12000+i*7+rnd(0,6))).slice(0,n);const pf=st.map(()=>rnd(1,12));
   const html=B(table(st.map((s,i)=>[tr[i],s.en,pf[i]]),['Train no.','Station','Platform']),table(st.map((s,i)=>[tr[i],s.hi,pf[i]]),['गाड़ी सं.','स्टेशन','प्लेटफ़ॉर्म']));
   const qs=shuf(st.map((_,i)=>i)).slice(0,k).map(i=>{const t=rnd(0,2);
     if(t==0)return{q:B(`Train no. ${tr[i]} was going to which station?`,`गाड़ी संख्या ${tr[i]} किस स्टेशन जा रही थी?`),o:fill(shuf(st.filter((_,j)=>j!=i)),st[i],j=>STN[j%STN.length]),x:B(`${tr[i]} → ${st[i].en}, platform ${pf[i]}.`,`${tr[i]} → ${st[i].hi}, प्लेटफ़ॉर्म ${pf[i]}।`)};
     if(t==1)return{q:B(`The train to ${st[i].en} was on which platform?`,`${st[i].hi} जाने वाली गाड़ी किस प्लेटफ़ॉर्म पर थी?`),o:nums(pf[i]).map(String),x:B(`${st[i].en}: platform ${pf[i]}.`,`${st[i].hi}: प्लेटफ़ॉर्म ${pf[i]}।`)};
     return{q:B(`What was the train number for ${st[i].en}?`,`${st[i].hi} की गाड़ी संख्या क्या थी?`),o:fill(shuf(tr.filter((_,j)=>j!=i).concat(l==3?[tr[i]+1,tr[i]+10]:[])),tr[i],j=>tr[i]+j+3).map(String),x:B(`${st[i].en}: ${tr[i]}.`,`${st[i].hi}: ${tr[i]}।`)}});
   return{memo:{html,sec,title:B('Remember the train chart','गाड़ी चार्ट याद रखें'),lang:1},qs}}
-function memGrid(l){const R=[4,5,5][l-1],C=[4,5,6][l-1],n=[5,8,11][l-1],k=[4,6,8][l-1],sec=[50,45,40][l-1];
+function memGrid(l){const R=[4,5,5,6][l-1],C=[4,5,6,6][l-1],n=[5,8,11,14][l-1],k=[4,6,8,10][l-1],sec=[50,45,40,35][l-1];
   const g=Array.from({length:R},()=>Array(C).fill(''));const cells=shuf(Array.from({length:R*C},(_,i)=>i)).slice(0,n);const letters=shuf('ABCDEFGHJKLMNPRSTUVWXYZ'.split('')).slice(0,n);
   cells.forEach((c,i)=>g[Math.floor(c/C)][c%C]=letters[i]);const html=gridTable(g);
   const qs=shuf(cells.map((c,i)=>i)).slice(0,k).map(i=>{const r=Math.floor(cells[i]/C)+1,c=cells[i]%C+1;
@@ -428,28 +429,28 @@ function memGrid(l){const R=[4,5,5][l-1],C=[4,5,6][l-1],n=[5,8,11][l-1],k=[4,6,8
 
 // FOLLOWING DIRECTIONS
 const WORDS=['DIRECTION','LOCOMOTIVE','RAILWAY','PLATFORM','ENGINEER','SIGNALMAN','JUNCTION','STATION','PASSENGER','CONDUCTOR','TRACKMAN','CROSSING','SHUNTING','INSPECTOR','ELECTRIC','BOGIES'];
-function fdWord(l){const w=pick(WORDS.filter(x=>x.length>=6));const k=[3,4,4][l-1];const pos=shuf(Array.from({length:w.length},(_,i)=>i+1)).slice(0,k);let ans=pos.map(p=>w[p-1]).join('');const rev=l==3;if(rev)ans=ans.split('').reverse().join('');
+function fdWord(l){const w=pick(WORDS.filter(x=>x.length>=6));const k=[3,4,4][Math.min(l,3)-1];const pos=shuf(Array.from({length:w.length},(_,i)=>i+1)).slice(0,k);let ans=pos.map(p=>w[p-1]).join('');const rev=l==3;if(rev)ans=ans.split('').reverse().join('');
   const alt=[pos.map(p=>w[p]||w[0]).join(''),pos.map(p=>w[p-2]||w[1]).join(''),ans.split('').reverse().join(''),pos.slice().sort((a,b)=>a-b).map(p=>w[p-1]).join(''),shuf(ans.split('')).join('')];
   return{q:B(`Write the letters at positions ${pos.join(', ')} of the word ${w}, in that order${rev?', then write the result in reverse':''}.`,`शब्द ${w} के क्रमांक ${pos.join(', ')} वाले अक्षर इसी क्रम में लिखें${rev?', फिर परिणाम को उल्टे क्रम में लिखें':''}।`),
     o:fill(alt.filter(a=>a!=ans),ans,i=>shuf(ans.split('')).join('')+(i>20?'X':'')),x:B(`${w.split('').map((c,i)=>(i+1)+'='+c).join(' ')} → ${pos.map(p=>w[p-1]).join('')}${rev?' → reversed '+ans:''}`,`${w.split('').map((c,i)=>(i+1)+'='+c).join(' ')} → ${pos.map(p=>w[p-1]).join('')}${rev?' → उल्टा '+ans:''}`),big:1}}
-function fdGrid(l){const R=[3,4,5][l-1],C=[4,5,6][l-1];const pool='ABCDEFGHKLMNPRSTUVXYZ23456789'.split('');const g=Array.from({length:R},()=>Array.from({length:C},()=>pick(pool)));
-  let r=rnd(1,R),c=rnd(1,C),steps=[],r0=r,c0=c;const nSteps=[1,2,3][l-1];const dirs=[[0,1,B('right','दाएँ')],[1,0,B('down','नीचे')],[0,-1,B('left','बाएँ')],[-1,0,B('up','ऊपर')]];
+function fdGrid(l){const R=[3,4,5][Math.min(l,3)-1],C=[4,5,6][Math.min(l,3)-1];const pool='ABCDEFGHKLMNPRSTUVXYZ23456789'.split('');const g=Array.from({length:R},()=>Array.from({length:C},()=>pick(pool)));
+  let r=rnd(1,R),c=rnd(1,C),steps=[],r0=r,c0=c;const nSteps=[1,2,3][Math.min(l,3)-1];const dirs=[[0,1,B('right','दाएँ')],[1,0,B('down','नीचे')],[0,-1,B('left','बाएँ')],[-1,0,B('up','ऊपर')]];
   for(let t=0;t<nSteps;t++){const ok=dirs.map(d=>{const m=d[0]?(d[0]>0?R-r:r-1):(d[1]>0?C-c:c-1);return[d,m]}).filter(x=>x[1]>0);const [d,m]=pick(ok);const k=rnd(1,Math.min(m,3));r+=d[0]*k;c+=d[1]*k;steps.push([k,d[2]])}
   const ans=g[r-1][c-1];const near=[g[r-1]?.[c]||'',g[r-1]?.[c-2]||'',g[r]?.[c-1]||'',g[r-2]?.[c-1]||'',g[r0-1][c0-1]].filter(Boolean);
   const sEn=steps.map(([k,d])=>`${k} step${k>1?'s':''} ${d.en}`).join(', then '),sHi=steps.map(([k,d])=>`${k} कदम ${d.hi}`).join(', फिर ');
   return{q:B(`Start at Row ${r0}, Column ${c0}. Move ${sEn}. Which item do you reach?`,`पंक्ति ${r0}, स्तंभ ${c0} से शुरू करें। ${sHi} जाएँ। आप किस अक्षर/अंक पर पहुँचेंगे?`),fig:gridTable(g),
     o:fill(shuf(near).filter(v=>v!=ans),ans,()=>pick(pool)),x:B(`Start R${r0}C${c0} (${g[r0-1][c0-1]}) → end R${r}C${c} = ${ans}`,`शुरुआत R${r0}C${c0} (${g[r0-1][c0-1]}) → अंत R${r}C${c} = ${ans}`)}}
 const DIRS=[B('North','उत्तर'),B('East','पूर्व'),B('South','दक्षिण'),B('West','पश्चिम')];
-function fdTurn(l){let d=rnd(0,3);const d0=d,n=[2,3,4][l-1];const opts=[[1,B('turn 90° right','90° दाएँ मुड़ें')],[3,B('turn 90° left','90° बाएँ मुड़ें')],[2,B('turn 180°','180° घूमें')]];if(l==3)opts.push([3,B('turn 270° right','270° दाएँ मुड़ें')]);
+function fdTurn(l){let d=rnd(0,3);const d0=d,n=[2,3,4][Math.min(l,3)-1];const opts=[[1,B('turn 90° right','90° दाएँ मुड़ें')],[3,B('turn 90° left','90° बाएँ मुड़ें')],[2,B('turn 180°','180° घूमें')]];if(l==3)opts.push([3,B('turn 270° right','270° दाएँ मुड़ें')]);
   const seq=Array.from({length:n},()=>pick(opts));seq.forEach(s=>d=(d+s[0])%4);
   return{q:B(`A loco pilot faces ${DIRS[d0].en}. He will ${seq.map(s=>s[1].en).join(', then ')}. Which direction does he face now?`,`एक लोको पायलट का मुँह ${DIRS[d0].hi} की ओर है। वह ${seq.map(s=>s[1].hi).join(', फिर ')}। अब उसका मुँह किस दिशा में है?`),
     o:fill(shuf(DIRS.filter((_,i)=>i!=d)),DIRS[d],()=>DIRS[0],4),x:B(`Right = clockwise (N→E→S→W). ${DIRS[d0].en} → ${DIRS[d].en}.`,`दाएँ = घड़ी की दिशा (उ→पू→द→प)। ${DIRS[d0].hi} → ${DIRS[d].hi}।`)}}
-function fdRule(l){let n=rnd(11,60);const k=[1,2,3][l-1];const n0=n,tr=[n];for(let i=0;i<k;i++){n=n%2==0?n/2:n*3+1;tr.push(n)}
+function fdRule(l){let n=rnd(11,60);const k=[1,2,3][Math.min(l,3)-1];const n0=n,tr=[n];for(let i=0;i<k;i++){n=n%2==0?n/2:n*3+1;tr.push(n)}
   return{q:B(`Rule: if the number is even, divide it by 2; if it is odd, multiply by 3 and add 1. Apply the rule ${k} time${k>1?'s':''} starting from ${n0}. What is the result?`,`नियम: यदि संख्या सम है तो 2 से भाग दें; यदि विषम है तो 3 से गुणा करके 1 जोड़ें। ${n0} से शुरू करके यह नियम ${k} बार लगाएँ। परिणाम क्या है?`),
     o:fill(shuf([n+1,n-1,tr[k-1]||n+2,n*2,Math.round(n/2)+1]).filter(v=>v>0&&v!=n),n,i=>n+i+3).map(String),x:B(tr.join(' → '),tr.join(' → '))}}
 
 // DEPTH PERCEPTION
-function heightmap(l){const W=[3,3,4][l-1],D=[3,4,4][l-1],mh=[2,3,4][l-1];let H;do{H=Array.from({length:W},()=>Array.from({length:D},()=>Math.random()<.18?0:rnd(1,mh)))}while(H.flat().reduce((a,b)=>a+b,0)<[5,9,14][l-1]);return H}
+function heightmap(l){const W=[3,3,4,5][l-1],D=[3,4,4,5][l-1],mh=[2,3,4,5][l-1];let H;do{H=Array.from({length:W},()=>Array.from({length:D},()=>Math.random()<.18?0:rnd(1,mh)))}while(H.flat().reduce((a,b)=>a+b,0)<[5,9,14,25][l-1]);return H}
 function labelable(H){const W=H.length,D=H[0].length,out=[];for(let x=0;x<W;x++)for(let y=0;y<D;y++){const h=H[x][y];if(!h)continue;let ok=true;for(let k=1;x+k<W&&y+k<D;k++)if(H[x+k][y+k]>h+k-1)ok=false;if(ok)out.push({x,y,z:h-1})}return out}
 function touches(H,c){const {x,y,z}=c;let n=z>0?1:0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(H[X]&&H[X][Y]!=null&&H[X][Y]>z)n++}return n}
 function dpCount(l){const H=heightmap(l),tot=H.flat().reduce((a,b)=>a+b,0);
@@ -458,7 +459,11 @@ function dpCount(l){const H=heightmap(l),tot=H.flat().reduce((a,b)=>a+b,0);
 function dpTouch(l){let H,cs;do{H=heightmap(l);cs=labelable(H)}while(!cs.length);const c=pick(cs),n=touches(H,c);
   return{q:B('How many blocks does block A touch? (Only face-to-face contact counts.)','ब्लॉक A कितने ब्लॉकों को छू रहा है? (केवल सतह से सतह का संपर्क गिनें।)'),fig:isoSVG(H,[{...c,t:'A'}]),o:fill(shuf([n-1,n+1,n+2,n-2,n+3]).filter(v=>v>=0),n,i=>n+i+4).map(String),
     x:B(`Block A: below ${c.z>0?1:0} + sides ${n-(c.z>0?1:0)} = ${n}`,`ब्लॉक A: नीचे ${c.z>0?1:0} + बगल ${n-(c.z>0?1:0)} = ${n}`)}}
-function dpMost(l){let H,cs,vals,best;for(let t=0;t<200;t++){H=heightmap(Math.max(2,l));cs=shuf(labelable(H)).slice(0,[3,4,5][l-1]);if(cs.length<3)continue;vals=cs.map(c=>touches(H,c));const mx=Math.max(...vals);if(vals.filter(v=>v==mx).length==1){best=vals.indexOf(mx);break}}
+function touchAll(H,x,y,z){let n=(z>0?1:0)+(z<H[x][y]-1?1:0);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(H[X]&&H[X][Y]!=null&&H[X][Y]>z)n++}return n}
+function dpExact(l){const H=heightmap(Math.max(3,l)),k=rnd(2,4);let c=0;H.forEach((r,x)=>r.forEach((h,y)=>{for(let z=0;z<h;z++)if(touchAll(H,x,y,z)==k)c++}));
+  return{q:B(`How many blocks touch exactly ${k} other blocks? (face-to-face; hidden supporting blocks included)`,`कितने ब्लॉक ठीक ${k} अन्य ब्लॉकों को छू रहे हैं? (सतह से सतह; छिपे सहारा देने वाले ब्लॉक भी शामिल)`),fig:isoSVG(H,[]),o:nums(c).map(String),
+    x:B(`Check every block's 6 faces (top, bottom, 4 sides). Blocks touching exactly ${k}: ${c}.`,`हर ब्लॉक की 6 सतहें देखें (ऊपर, नीचे, 4 बगल)। ठीक ${k} को छूने वाले ब्लॉक: ${c}।`)}}
+function dpMost(l){let H,cs,vals,best;for(let t=0;t<200;t++){H=heightmap(Math.max(2,l));cs=shuf(labelable(H)).slice(0,[3,4,5,5][l-1]);if(cs.length<3)continue;vals=cs.map(c=>touches(H,c));const mx=Math.max(...vals);if(vals.filter(v=>v==mx).length==1){best=vals.indexOf(mx);break}}
   if(best==null)return dpCount(l);const lt='ABCDE';
   return{q:B('Which labelled block touches the largest number of blocks? (face-to-face)','किस अक्षर वाला ब्लॉक सबसे अधिक ब्लॉकों को छू रहा है? (सतह से सतह)'),fig:isoSVG(H,cs.map((c,i)=>({...c,t:lt[i]}))),
     o:[lt[best],...cs.map((_,i)=>lt[i]).filter((_,i)=>i!=best)],x:B(cs.map((c,i)=>`${lt[i]}=${vals[i]}`).join(', '),cs.map((c,i)=>`${lt[i]}=${vals[i]}`).join(', '))}}
@@ -466,32 +471,34 @@ function dpMost(l){let H,cs,vals,best;for(let t=0;t<200;t++){H=heightmap(Math.ma
 // CONCENTRATION
 const digits=n=>{let s=String(rnd(1,9));while(s.length<n)s+=rnd(0,9);return s};
 function alter(s){const a=s.split('');if(Math.random()<.5){const i=rnd(0,a.length-2);if(a[i]==a[i+1])a[i+1]=String((+a[i+1]+1)%10);else[a[i],a[i+1]]=[a[i+1],a[i]]}else{const i=rnd(1,a.length-1);a[i]=String((+a[i]+rnd(1,9))%10)}return a.join('')}
-function cnPair(l){const n=[5,7,9][l-1],a=digits(n),same=Math.random()<.5,b=same?a:alter(a);
+function cnPair(l){const n=[5,7,9][Math.min(l,3)-1],a=digits(n),same=Math.random()<.5,b=same?a:alter(a);
   return{q:B('Are the two numbers exactly the same?','क्या दोनों संख्याएँ बिल्कुल समान हैं?'),fig:`<div class="mono">${a}<br><span style="color:#64748b">—</span><br>${b}</div>`,o:same?[B('Same','समान'),B('Different','भिन्न')]:[B('Different','भिन्न'),B('Same','समान')],fixedOrder:[B('Same','समान'),B('Different','भिन्न')],
     x:same?B('Both numbers match digit by digit.','दोनों संख्याएँ हर अंक पर मेल खाती हैं।'):B(`They differ: ${a} vs ${b}`,`अंतर है: ${a} और ${b}`)}}
-function cnCount(l){const len=[20,30,45][l-1],d=rnd(0,9);let s='';for(let i=0;i<len;i++)s+=Math.random()<.17?d:pick('0123456789'.replace(String(d),'').split(''));const n=s.split('').filter(c=>c==d).length;
+function cnCount(l){const len=[20,30,45][Math.min(l,3)-1],d=rnd(0,9);let s='';for(let i=0;i<len;i++)s+=Math.random()<.17?d:pick('0123456789'.replace(String(d),'').split(''));const n=s.split('').filter(c=>c==d).length;
   return{q:B(`How many times does the digit ${d} appear in the row below?`,`नीचे की पंक्ति में अंक ${d} कितनी बार आया है?`),fig:`<div class="mono" style="font-size:20px;word-break:break-all">${s.match(/.{1,5}/g).join(' ')}</div>`,o:nums(n).map(String),x:B(`The digit ${d} appears ${n} times.`,`अंक ${d} कुल ${n} बार आया है।`)}}
-function cnLetter(l){const len=[20,30,40][l-1],t=pick('BDEGKMPRS'.split(''));const pool='ABCDEFGHKLMNPRSTUVWXYZ'.replace(t,'');let s='';for(let i=0;i<len;i++)s+=Math.random()<.16?t:pick(pool.split(''));const n=s.split('').filter(c=>c==t).length;
+function cnLetter(l){const len=[20,30,40][Math.min(l,3)-1],t=pick('BDEGKMPRS'.split(''));const pool='ABCDEFGHKLMNPRSTUVWXYZ'.replace(t,'');let s='';for(let i=0;i<len;i++)s+=Math.random()<.16?t:pick(pool.split(''));const n=s.split('').filter(c=>c==t).length;
   return{q:B(`How many times does the letter ${t} appear below?`,`नीचे अक्षर ${t} कितनी बार आया है?`),fig:`<div class="mono" style="font-size:20px;word-break:break-all">${s.match(/.{1,5}/g).join(' ')}</div>`,o:nums(n).map(String),x:B(`The letter ${t} appears ${n} times.`,`अक्षर ${t} कुल ${n} बार आया है।`)}}
-function cnPairs(l){const n=[6,7,9][l-1];const rows=Array.from({length:5},()=>{const a=digits(n),s=Math.random()<.5;return[a,s?a:alter(a),s]});const k=rows.filter(r=>r[2]).length;
+function cnPairs(l){const n=[6,7,9][Math.min(l,3)-1];const rows=Array.from({length:5},()=>{const a=digits(n),s=Math.random()<.5;return[a,s?a:alter(a),s]});const k=rows.filter(r=>r[2]).length;
   return{q:B('In how many of these pairs are both numbers exactly the same?','इनमें से कितने जोड़ों में दोनों संख्याएँ बिल्कुल समान हैं?'),fig:table(rows.map((r,i)=>[i+1,r[0],r[1]])),o:fill(shuf([0,1,2,3,4,5].filter(v=>v!=k)),k,()=>0,5).map(String),
     x:B(rows.map((r,i)=>`${i+1}: ${r[2]?'same':'different'}`).join(', ')+` → ${k}`,rows.map((r,i)=>`${i+1}: ${r[2]?'समान':'भिन्न'}`).join(', ')+` → ${k}`)}}
 
 // PERCEPTUAL SPEED
 function randShape(n){const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(Math.random()-.5)*.5,r=.35+Math.random()*.65;pts.push([r*Math.cos(a),r*Math.sin(a)])}return pts}
-function psFig(l){const n=[6,8,10][l-1],pts=randShape(n);const rs=l==1?[0,Math.PI/2,Math.PI,3*Math.PI/2]:l==2?Array.from({length:8},(_,i)=>i*Math.PI/4):null;const R=()=>rs?pick(rs):Math.random()*Math.PI*2;
+function psFig(l){const n=[6,8,10][Math.min(l,3)-1],pts=randShape(n);const rs=l==1?[0,Math.PI/2,Math.PI,3*Math.PI/2]:l==2?Array.from({length:8},(_,i)=>i*Math.PI/4):null;const R=()=>rs?pick(rs):Math.random()*Math.PI*2;
   const pert=pts.map(p=>p.slice());const j=rnd(0,n-1),f=pick([.55,1.45]);pert[j]=[pert[j][0]*f,pert[j][1]*f];
-  const o=[shapeSVG(pts,R(),false),shapeSVG(pts,R(),true),shapeSVG(pts,R(),true),shapeSVG(pert,R(),false),shapeSVG(pts,R(),true)];
+  const ans=shapeSVG(pts,R(),false),o=[ans];let g=0;const pert2=pts.map(p=>p.slice());const j2=(j+2)%n;pert2[j2]=[pert2[j2][0]*1.4,pert2[j2][1]*1.4];
+  const mk=[()=>shapeSVG(pts,R(),true),()=>shapeSVG(pert,R(),false),()=>shapeSVG(pts,R(),true),()=>shapeSVG(pert2,R(),false),()=>shapeSVG(pert,R(),true)];
+  while(o.length<5&&g<200){const c=mk[g%mk.length]();g++;if(!o.includes(c))o.push(c)}
   return{q:B('Which option is exactly the same as the given figure? (It may be rotated, but a mirror image is different.)','कौन सा विकल्प दी गई आकृति के बिल्कुल समान है? (आकृति घुमाई जा सकती है, पर दर्पण-प्रतिबिंब अलग माना जाएगा।)'),fig:shapeSVG(pts,0,false,120),o,oh:1,
     x:B('Track the black dot and the shape around it clockwise: only one option keeps the same order without flipping.','काले बिंदु और उसके आसपास के आकार को घड़ी की दिशा में देखें: केवल एक विकल्प बिना पलटे वही क्रम रखता है।')}}
-function psSym(l){const n=[5,7,9][l-1],P='#@$%&*+=?!<>~^'.split('');const t=Array.from({length:n},()=>pick(P)).join('');const mk=()=>{const a=t.split('');if(Math.random()<.5){const i=rnd(0,n-2);[a[i],a[i+1]]=[a[i+1],a[i]]}else a[rnd(0,n-1)]=pick(P);return a.join('')};
+function psSym(l){const n=[5,7,9][Math.min(l,3)-1],P='#@$%&*+=?!<>~^'.split('');const t=Array.from({length:n},()=>pick(P)).join('');const mk=()=>{const a=t.split('');if(Math.random()<.5){const i=rnd(0,n-2);[a[i],a[i+1]]=[a[i+1],a[i]]}else a[rnd(0,n-1)]=pick(P);return a.join('')};
   return{q:B('Which option is exactly the same as the given group?','कौन सा विकल्प दिए गए समूह के बिल्कुल समान है?'),fig:`<div class="mono">${esc(t)}</div>`,o:fill([mk(),mk(),mk(),mk(),mk(),mk()],t,()=>mk()).map(esc),mono:1,x:B(`Exact copy: ${t}`,`हूबहू प्रति: ${t}`)}}
 
 // ---------- sections ----------
 const SECS=[
 {id:'mem',n:B('Memory Test','स्मृति परीक्षण'),sh:B('Memory','स्मृति'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg>',sets:[memPic,memTrain,memGrid],q:24,min:8},
 {id:'fd',n:B('Following Directions','निर्देश पालन परीक्षण'),sh:B('Directions','निर्देश'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M12 4h7l2 3-2 3h-7M12 13H5l-2 3 2 3h7"/></svg>',gens:[fdWord,fdGrid,fdTurn,fdRule],q:20,min:8},
-{id:'dp',n:B('Depth Perception','गहराई बोध परीक्षण'),sh:B('Depth','गहराई'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg>',gens:[dpCount,dpTouch,dpTouch,dpMost],q:20,min:8},
+{id:'dp',n:B('Depth Perception','गहराई बोध परीक्षण'),sh:B('Depth','गहराई'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg>',gens:[dpCount,dpTouch,dpTouch,dpMost,l=>l>=3?dpExact(l):dpTouch(l)],q:20,min:8},
 {id:'cn',n:B('Concentration Test','एकाग्रता परीक्षण'),sh:B('Concentration','एकाग्रता'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',gens:[cnPair,cnPair,cnPair,cnCount,cnLetter,cnPairs],q:30,min:6},
 {id:'ps',n:B('Perceptual Speed','अवबोधन गति परीक्षण'),sh:B('Perceptual','अवबोधन'),ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',gens:[psFig,psFig,psSym],q:20,min:6}];
 const secById=id=>SECS.find(s=>s.id==id);
@@ -508,17 +515,25 @@ function cleanData(d){const out=EMPTY();if(!d||typeof d!='object')return out;out
   out.pdfs=(Array.isArray(d.pdfs)?d.pdfs:[]).map(p=>p&&p.title&&p.file&&(/^https:\/\//.test(p.file)||/^[\w.\-\/]+\.pdf$/i.test(p.file))?{id:String(p.id||uid()),title:String(p.title).slice(0,100),file:String(p.file)}:null).filter(Boolean);return out}
 async function loadData(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){PUB=cleanData(await r.json());LS.set('pub',PUB);pubLoaded=true}else if(r.status==404){PUB=EMPTY();pubLoaded=true}}catch(e){}
   if(WORK&&!dirty()){WORK=null;LS.set('work',null)}refresh()}
+let PRAC=[],PMEM=[];
+function memoFromSpec(m){if(m.k=='pic')return{html:`<div class="mgrid">${m.s.map((x,i)=>`<div><div class="sy">${esc(x)}</div><div class="nu">${esc(m.n[i])}</div></div>`).join('')}</div>`,title:B('Remember each symbol with its number','हर चिह्न को उसकी संख्या के साथ याद रखें')};
+  if(m.k=='train')return{html:B(table(m.st.map((s,i)=>[esc(m.t[i]),esc(s[0]),esc(m.p[i])]),['Train no.','Station','Platform']),table(m.st.map((s,i)=>[esc(m.t[i]),esc(s[1]),esc(m.p[i])]),['गाड़ी सं.','स्टेशन','प्लेटफ़ॉर्म'])),title:B('Remember the train chart','गाड़ी चार्ट याद रखें')};
+  const g=Array.from({length:m.R},()=>Array(m.C).fill(''));m.c.forEach(([r,c,v])=>{if(g[r])g[r][c]=esc(v)});return{html:gridTable(g),title:B('Remember the position of each letter','हर अक्षर की जगह याद रखें')}}
+async function loadPractice(){try{const r=await fetch('practice.json');if(r.ok){const d=await r.json();PMEM=(Array.isArray(d.m)?d.m:[]).map((m,i)=>{try{const mm=memoFromSpec(m);return{memo:{...mm,sec:Math.min(90,Math.max(10,+m.sec||40)),id:'pm'+i},qs:m.q.map((x,j)=>({id:'pm'+i+'_'+j,lv:+x[0]||4,q:{en:String(x[1]),hi:String(x[2])},o:x[3].map(String),a:+x[4],x:{en:String(x[5]||''),hi:String(x[6]||x[5]||'')},custom:1,prac:1,big:/[^\x00-\x7F]/.test(String(x[3][0]))&&String(x[3][0]).length<=2?1:0}))}}catch(e){return null}}).filter(Boolean);
+      PRAC=(Array.isArray(d.q)?d.q:[]).filter(x=>Array.isArray(x)&&SECS.some(s=>s.id==x[0])&&Array.isArray(x[4])&&x[4][x[5]]!=null).map((x,i)=>({id:'p'+i,sec:x[0],lv:+x[1]||2,q:{en:String(x[2]),hi:String(x[3]||x[2])},o:x[4].map(String),a:+x[5],x:{en:String(x[6]||''),hi:String(x[7]||x[6]||'')},custom:1,prac:1,fig:x[8]&&Array.isArray(x[8].H)?isoSVG(x[8].H.map(r=>r.map(v=>Math.max(0,Math.min(9,+v||0)))),(x[8].L||[]).map(a=>({x:+a[0],y:+a[1],z:+a[2],t:String(a[3]).replace(/[^A-E]/g,'')}))):undefined}));refresh()}}catch(e){}}
+const pracQ=sec=>sec=='mem'?PMEM.flatMap(s=>s.qs):PRAC.filter(q=>q.sec==sec);
 const custQ=(sec,l)=>DATA().questions.filter(q=>q.sec==sec&&(!l||q.lv==l)).map(q=>({q:q.q,o:q.o,a:q.a,x:q.x,img:q.img,custom:1,lv:q.lv,id:'c'+q.id}));
 
 // ---------- build a section paper ----------
 let seen=new Set(LS.get('seen',[]));
-function levelSeq(diff,n){if(diff=='mix'){const a=[];for(let i=0;i<n;i++)a.push(i<n*.35?1:i<n*.75?2:3);return a}return Array(n).fill(+diff)}
+function levelSeq(diff,n){if(diff=='mix'){const a=[];for(let i=0;i<n;i++)a.push(i<n/3?1:i<n*2/3?2:4);return a}return Array(n).fill(+diff)}
 function finalize(q,l,extra){const n=q.o.length;let ord=shuf(Array.from({length:n},(_,i)=>i));
   if(q.fixedOrder){const want=q.fixedOrder.map(fo=>q.o.findIndex(o=>o.en==fo.en));ord=want}
   return{...q,a:q.a??0,lv:q.lv||l,ord,...extra}}
-function buildSec(sec,diff,n,only){if(only){let c=shuf(custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));if(diff!='mix'){const f=c.filter(q=>q.lv==+diff);if(f.length)c=f}else c=c.slice(0,n).sort((a,b)=>a.lv-b.lv);return c.slice(0,n).map(q=>finalize(q,q.lv))}
+function buildSec(sec,diff,n,only){if(only=='prac'&&sec=='mem'){const byS=L=>shuf(PMEM.filter(s=>lvOk(s.qs[0]?.lv,L))).sort((a,b)=>seen.has(a.qs[0].id)-seen.has(b.qs[0].id));let sets;if(diff=='mix'){const g=['1','2','4'].map(byS);sets=[];for(let i=0;i<g[0].length||i<g[1].length||i<g[2].length;i++)g.forEach(x=>x[i]&&sets.push(x[i]))}else sets=byS(diff);if(!sets.length)sets=shuf(PMEM);const pick=[];let c=0;for(const st of sets){if(c>=n)break;pick.push(st);c+=st.qs.length}if(diff=='mix')pick.sort((a,b)=>a.qs[0].lv-b.qs[0].lv);const out=[];for(const st of pick){if(out.length>=n)break;st.qs.slice(0,n-out.length).forEach((q,k)=>out.push(finalize(q,q.lv,{memo:k==0?st.memo:null,memoRef:st.memo})))}return out}
+  if(only){let c=shuf(only=='prac'?pracQ(sec):custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));if(diff!='mix'){const f=c.filter(q=>lvOk(q.lv,diff));if(f.length)c=f}else c=c.slice(0,n).sort((a,b)=>a.lv-b.lv);return c.slice(0,n).map(q=>finalize(q,q.lv))}
   const S=secById(sec),lvls=levelSeq(diff,n),out=[];
-  const cust=shuf(custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));let ci=0;
+  const cust=shuf(custQ(sec).concat(sec=='mem'?[]:pracQ(sec)).filter(q=>!q.lv||lvOk(q.lv,diff))).sort((a,b)=>seen.has(a.id)-seen.has(b.id));let ci=0;
   if(S.sets){let i=0,setNo=0;while(out.length<n&&i<200){i++;const l=lvls[Math.min(out.length,n-1)];const st=S.sets[setNo%S.sets.length](l);setNo++;const memoId='m'+uid();
       st.qs.slice(0,n-out.length).forEach((q,k)=>out.push(finalize(q,l,{memo:k==0?{...st.memo,id:memoId}:null,memoRef:{...st.memo,id:memoId}})))}
     // custom memory questions appended (as normal questions)
@@ -526,7 +541,7 @@ function buildSec(sec,diff,n,only){if(only){let c=shuf(custQ(sec)).sort((a,b)=>s
     return out.slice(0,Math.max(n,out.length))}
   const texts=new Set();let guard=0;
   for(let i=0;i<n&&guard<n*40;guard++){const l=lvls[i];let q;
-    const useC=ci<cust.length&&Math.random()<.3&&(!cust[ci].lv||diff=='mix'||cust[ci].lv==+diff);
+    const useC=ci<cust.length&&Math.random()<.3&&(!cust[ci].lv||diff=='mix'||lvOk(cust[ci].lv,diff));
     if(useC)q=cust[ci++];else q=pick(S.gens)(l);
     const key=T(q.q)+(q.fig||'');if(texts.has(key))continue;texts.add(key);out.push(finalize(q,l));i++}
   return out}
@@ -548,7 +563,7 @@ function refresh(){applyUI();
   $('#pdfList').innerHTML=pd.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><p><b>${esc(p.title)}</b></p><span class="btn" style="min-height:36px;padding:6px 12px">PDF</span></a>`).join('');
   $('#pattern').innerHTML=T(B(`<ul style="padding-left:18px;margin:4px 0"><li>5 test batteries — each has its own instructions and timer.</li><li>Memory test: a separate memorising time, then questions (picture cannot be seen again).</li><li>No negative marking — answer every question.</li><li>Minimum T-score of 42 in <b>each</b> battery; T-score is relative to all candidates.</li><li>Available in Hindi and English.</li></ul>`,`<ul style="padding-left:18px;margin:4px 0"><li>5 टेस्ट बैटरी — हर एक के अलग निर्देश और अलग टाइमर।</li><li>स्मृति टेस्ट: पहले याद करने का अलग समय, फिर प्रश्न (चित्र दोबारा नहीं दिखेगा)।</li><li>कोई नकारात्मक अंकन नहीं — हर प्रश्न का उत्तर दें।</li><li><b>हर</b> बैटरी में न्यूनतम T-score 42; T-score सभी उम्मीदवारों के सापेक्ष होता है।</li><li>हिंदी और अंग्रेज़ी दोनों में।</li></ul>`));
   drawTests();drawStudy();drawResults();
-  $('#dataInfo').textContent=`∞ + ${DATA().questions.length} · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
+  $('#dataInfo').textContent=`∞ + ${DATA().questions.length} PYQ + ${PRAC.length+PMEM.reduce((a,m)=>a+m.qs.length,0)} practice · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
   if(!$('#adm').classList.contains('hide'))admDraw()}
 $('#nmSave').onclick=()=>{const v=$('#nm').value.trim();if(v.length<2)return;prof.nm=v;LS.set('prof',prof);refresh()};
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mock){tSel.sec=b.dataset.mock;applySecDefaults();go('tests')}if(b.dataset.study){stTab=b.dataset.study;go('study')}if(b.dataset.go)go(b.dataset.go)});
@@ -558,13 +573,13 @@ const tSel={sec:'mem',diff:'mix',n:24,min:8,only:'all'};
 function applySecDefaults(){if(tSel.sec=='full'){tSel.n=0;tSel.min=0;return}const s=secById(tSel.sec);tSel.n=s.q;tSel.min=s.min}
 function chipRow(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button class="chip${v==cur?' on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tSel[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(key=='sec')applySecDefaults();drawTests()}}
 function drawTests(){chipRow($('#tSec'),[['full',T(B('Full mock (all 5)','पूरा मॉक (पाँचों)'))],...SECS.map(s=>[s.id,T(s.sh)])],tSel.sec,'sec');
-  chipRow($('#tSrc'),[['all',T(B('All questions','सभी प्रश्न'))],['mine',T(B('Selected PYQ ★','चुनिंदा PYQ ★'))+` (${tSel.sec=='full'?DATA().questions.length:custQ(tSel.sec).length})`]],tSel.only,'only');
-  chipRow($('#tDiff'),[['mix',T(B('Easy → Tough','आसान → कठिन'))],['1',lvName(1)],['2',lvName(2)],['3',lvName(3)]],tSel.diff,'diff');
+  chipRow($('#tSrc'),[['all',T(B('All questions','सभी प्रश्न'))],['mine',T(B('Selected PYQ ★','चुनिंदा PYQ ★'))+` (${tSel.sec=='full'?DATA().questions.length:custQ(tSel.sec).length})`],['prac',T(B('Practice bank','प्रैक्टिस बैंक'))+` (${tSel.sec=='full'?PRAC.length+pracQ('mem').length:pracQ(tSel.sec).length})`]],tSel.only,'only');
+  if(tSel.diff=='3')tSel.diff='4';chipRow($('#tDiff'),[['1',lvName(1)],['2',lvName(2)],['4',lvName(4)],['mix',T(B('Mixed','मिश्रित'))]],tSel.diff,'diff');
   const full=tSel.sec=='full';$('#tN').parentElement&&[$('#tN'),$('#tTm')].forEach(e=>{e.previousElementSibling.classList.toggle('hide',full);e.classList.toggle('hide',full)});
   if(!full){chipRow($('#tN'),[10,20,24,30,40,50].map(v=>[v,v]),tSel.n,'n');chipRow($('#tTm'),[3,5,6,8,10,12,15].map(v=>[v,v]),tSel.min,'min')}
   $('#tNote').textContent=full?T(B('Real exam style: 5 sections one after another, each with instructions and its own timer. You cannot go back to a finished section.','असली परीक्षा जैसा: 5 सेक्शन एक के बाद एक, हर एक के निर्देश और अलग टाइमर। पूरा हुआ सेक्शन दोबारा नहीं खुलेगा।')):(secById(tSel.sec).sets?T(B('Memorising time is extra and the test timer pauses during it.','याद करने का समय अलग है, उस दौरान टेस्ट टाइमर रुका रहता है।')):'')}
-$('#tStart').onclick=()=>{const only=tSel.only=='mine';let cf=tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min,only})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min,only}];
-  if(only){cf=cf.filter(c=>custQ(c.sec).length);if(!cf.length){$('#tNote').textContent=T(B('No Selected PYQ in this section yet.','इस सेक्शन में अभी कोई चुनिंदा PYQ नहीं है।'));return}}
+$('#tStart').onclick=()=>{const only=tSel.only=='all'?false:tSel.only;let cf=tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min,only})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min,only}];
+  if(only){const src=only=='prac'?pracQ:custQ;cf=cf.filter(c=>src(c.sec).length);if(!cf.length){$('#tNote').textContent=only=='prac'?T(B('Practice bank is still loading — open with internet once.','प्रैक्टिस बैंक लोड हो रहा है — एक बार इंटरनेट के साथ खोलें।')):T(B('No Selected PYQ in this section yet.','इस सेक्शन में अभी कोई चुनिंदा PYQ नहीं है।'));return}}
   startRun(cf)};
 $('#fullBtn').onclick=()=>startRun(SECS.map(s=>({sec:s.id,diff:'mix',n:s.q,min:s.min})));
 
@@ -633,7 +648,7 @@ function gotoQ(i){const c=RUN.cur;c.i=i;const q=c.list[i];if(q.memoRef&&!c.shown
 function showMemo(m){const c=RUN.cur;c.shown.add(m.id);c.ph='memo';c.memoLeft=m.sec;c.memoNow=m;drawMemo();phase('xMemo')}
 function drawMemo(){const c=RUN.cur,m=c.memoNow;$('#xMemo').innerHTML=`<p class="small">${T(B('Memorise — this will not be shown again','याद करें — यह दोबारा नहीं दिखेगा'))}</p><div class="big" id="memoT">${Math.ceil(c.memoLeft)}</div><h3 style="margin:8px 0">${esc(T(m.title))}</h3><div class="fig">${T(m.html)}</div>`}
 function drawQ(){const c=RUN.cur,q=c.list[c.i],ch=c.ans[c.i];
-  $('#qno').textContent=`${T(B('Question','प्रश्न'))} ${c.i+1} / ${c.list.length}`;$('#qlv').textContent=lvName(q.lv)+(q.custom?' · ★':'');
+  $('#qno').textContent=`${T(B('Question','प्रश्न'))} ${c.i+1} / ${c.list.length}`;$('#qlv').textContent=lvName(q.lv)+(q.prac?' · Practice':q.custom?' · ★ PYQ':'');
   $('#qt').textContent=T(q.q);$('#qfig').innerHTML=figHTML(q);
   $('#opts').className=q.oh?'figopts':'';$('#opts').innerHTML=optsHTML(q,ch,false);
   $('#prev').disabled=c.i==0;$('#mark').textContent=c.mark.has(c.i)?T(B('Unmark','अनमार्क')):T(UI.mark);
@@ -738,7 +753,7 @@ let rsArm=false;$('#pubReset').onclick=()=>{if(!rsArm){rsArm=true;$('#pubReset')
 
 // ---------- boot ----------
 addEventListener('beforeunload',e=>{if(RUN&&RUN.cur&&RUN.cur.ph!='done'){e.preventDefault();e.returnValue=''}});
-go('home');route();loadData();
+go('home');route();loadData();loadPractice();
 setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),400)},900);
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
