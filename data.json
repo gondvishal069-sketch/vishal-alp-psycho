@@ -1,6 +1,1 @@
-{
- "v": 1,
- "updated": "",
- "questions": [],
- "pdfs": []
-}
+{"v":1,"updated":"2026-12-05T00:11:37.762Z","questions":[{"id":"mx9k61u4vur1","sec":"cn","lv":1,"q":{"en":"Are these two numbers the same? 58231 — 58213","hi":"क्या ये दोनों संख्याएँ समान हैं? 58231 — 58213"},"img":"","o":["Same / समान","Different / भिन्न"],"a":1,"x":{"en":"Last two digits are swapped: 31 vs 13.","hi":"आखिरी दो अंक बदले हुए हैं: 31 और 13।"}}],"pdfs":[]}
