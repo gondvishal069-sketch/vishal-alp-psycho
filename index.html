@@ -49,8 +49,9 @@ button{cursor:pointer;border:0;background:none;min-height:44px}
 .lang button{min-height:32px;padding:0 12px;border-radius:99px;font-weight:600;font-size:14px;color:#fff}
 .lang button.on{background:#fff;color:var(--pri)}
 main{max-width:640px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:60px}
+.bkc{display:flex;gap:14px;align-items:center}.bkcov{flex:none;width:74px;height:100px;border-radius:10px;background:linear-gradient(160deg,#0b2f7d,#1546b8 60%,#2563eb);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 12px rgba(0,0,0,.25)}.bkcov b{border:2.5px solid #fff;border-radius:8px;padding:2px 6px;font-size:14px}.bkcov span{font-weight:800;font-size:18px}.bki{flex:1;min-width:0}.bki h3{margin:0;font-size:17px}.bki a.btn{text-decoration:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:11.5px;color:var(--mute);min-height:60px}
 .nav button svg{width:24px;height:24px}
 .nav button.on{color:var(--pri);font-weight:600}
 .nav button.on .pill{background:var(--pri2)}
@@ -202,6 +203,12 @@ pre.fmt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;
 <div class="card" id="sDemo"></div>
 </main>
 
+<main id="book" class="pg hide">
+<div class="card"><h2 id="bkT"></h2><p class="small" id="bkS" style="margin-top:4px"></p></div>
+<div id="bkList"></div>
+<div class="card"><p class="small" id="bkN"></p></div>
+</main>
+
 <main id="results" class="pg hide">
 <div class="card"><h2 data-t="resT"></h2><div id="resList" style="margin-top:6px"></div></div>
 </main>
@@ -220,6 +227,7 @@ pre.fmt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;
 <button data-p="home"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-t="nHome"></span></button>
 <button data-p="tests"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span data-t="nTest"></span></button>
 <button data-p="study"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><span data-t="nStudy"></span></button>
+<button data-p="book"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1v14c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></span><span data-t="nBook"></span></button>
 <button data-p="results"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span data-t="nRes"></span></button>
 <button data-p="about"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span data-t="nMore"></span></button>
 </nav>
@@ -377,7 +385,7 @@ fullBtn:B('Start full mock (5 sections)','पूरा मॉक टेस्ट
 nameT:B('Your name (for scorecard)','आपका नाम (स्कोरकार्ड के लिए)'),save:B('Save','सेव करें'),
 secHead:B('Test batteries','टेस्ट बैटरी'),pdfT:B('PDF papers','PDF पेपर'),patT:B('Exam pattern','परीक्षा पैटर्न'),
 setT:B('Create mock test','मॉक टेस्ट बनाएँ'),whichSec:B('Section','सेक्शन'),level:B('Level','स्तर'),qCount:B('Questions','प्रश्न'),time:B('Time (minutes)','समय (मिनट)'),start:B('Start test','टेस्ट शुरू करें'),
-resT:B('My results','मेरे परिणाम'),srcT:B('Questions from','प्रश्न कहाँ से'),nHome:B('Home','होम'),nTest:B('Mock','मॉक'),nStudy:B('Study','पढ़ाई'),nRes:B('Results','परिणाम'),nMore:B('More','अधिक'),
+resT:B('My results','मेरे परिणाम'),srcT:B('Questions from','प्रश्न कहाँ से'),nHome:B('Home','होम'),nTest:B('Mock','मॉक'),nStudy:B('Study','पढ़ाई'),nBook:B('Book','किताब'),nRes:B('Results','परिणाम'),nMore:B('More','अधिक'),
 aboutP:B('Practice app for the RRB ALP Computer Based Aptitude Test (psycho test).','RRB ALP कंप्यूटर आधारित एप्टीट्यूड टेस्ट (साइको टेस्ट) की प्रैक्टिस ऐप।'),
 installT:B('Install','इंस्टॉल'),installP:B('Chrome ⋮ menu → Install app. Works offline after first open.','Chrome ⋮ मेनू → Install app. एक बार खुलने के बाद बिना इंटरनेट के भी चलता है।'),
 dataT:B('Question bank','प्रश्न बैंक'),
@@ -558,14 +566,14 @@ function buildSec(sec,diff,n,only){if(only=='prac'&&sec=='mem'){const byS=L=>shu
   return out}
 
 // ---------- pages ----------
-const pages=['home','tests','study','results','about'];
+const pages=['home','tests','study','book','results','about'];
 let page='home';
 function go(p){page=p;pages.forEach(x=>$('#'+x).classList.toggle('hide',x!=p));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==p));scrollTo(0,0);refresh()}
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
 
 let prof=LS.get('prof',{nm:''}),hist=LS.get('hist',[]);
 function refresh(){applyUI();
-  $('#pageT').textContent=page=='home'?'Vishal ALP Psycho':T({tests:UI.nTest,study:UI.nStudy,results:UI.nRes,about:UI.nMore}[page]);
+  $('#pageT').textContent=page=='home'?'Vishal ALP Psycho':T({tests:UI.nTest,study:UI.nStudy,book:UI.nBook,results:UI.nRes,about:UI.nMore}[page]);
   $('#nameCard').classList.toggle('hide',!!prof.nm);$('#nm').placeholder=T(B('e.g. Vishal Gond','जैसे: विशाल गोंड'));
   if(prof.nm)$('.hero h2').textContent=T(B('Hi ','नमस्ते '))+prof.nm.split(' ')[0];
   $('#tiles').innerHTML=SECS.map((s,i)=>`<div class="tile"><div class="ic">${s.ic}</div><b>${i+1}. ${esc(T(s.n))}</b><small>${s.q} ${T(B('Q','प्रश्न'))} · ${s.min} ${T(B('min','मिनट'))}${s.sets?' + '+T(B('memorise','याद करना')):''}${custQ(s.id).length?` · ★ ${custQ(s.id).length} PYQ`:''}</small><div class="acts"><button data-mock="${s.id}">${T(B('Mock','मॉक'))}</button><button data-study="${s.id}">${T(B('Study','पढ़ाई'))}</button></div></div>`).join('')+
@@ -573,7 +581,7 @@ function refresh(){applyUI();
   const pd=DATA().pdfs;$('#pdfBox').classList.toggle('hide',!pd.length);
   $('#pdfList').innerHTML=pd.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><p><b>${esc(p.title)}</b></p><span class="btn" style="min-height:36px;padding:6px 12px">PDF</span></a>`).join('');
   $('#pattern').innerHTML=T(B(`<ul style="padding-left:18px;margin:4px 0"><li>5 test batteries — each has its own instructions and timer.</li><li>Memory test: a separate memorising time, then questions (picture cannot be seen again).</li><li>No negative marking — answer every question.</li><li>Minimum T-score of 42 in <b>each</b> battery; T-score is relative to all candidates.</li><li>Available in Hindi and English.</li></ul>`,`<ul style="padding-left:18px;margin:4px 0"><li>5 टेस्ट बैटरी — हर एक के अलग निर्देश और अलग टाइमर।</li><li>स्मृति टेस्ट: पहले याद करने का अलग समय, फिर प्रश्न (चित्र दोबारा नहीं दिखेगा)।</li><li>कोई नकारात्मक अंकन नहीं — हर प्रश्न का उत्तर दें।</li><li><b>हर</b> बैटरी में न्यूनतम T-score 42; T-score सभी उम्मीदवारों के सापेक्ष होता है।</li><li>हिंदी और अंग्रेज़ी दोनों में।</li></ul>`));
-  drawTests();drawStudy();drawResults();
+  drawTests();drawStudy();drawBook();drawResults();
   $('#dataInfo').textContent=`∞ + ${DATA().questions.length} PYQ + ${ptotal()} practice · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
   if(!$('#adm').classList.contains('hide'))admDraw()}
 $('#nmSave').onclick=()=>{const v=$('#nm').value.trim();if(v.length<2)return;prof.nm=v;LS.set('prof',prof);refresh()};
@@ -640,6 +648,12 @@ ps:B(`<h2>Perceptual Speed Test</h2><p>Checks how fast you recognise an identica
 <h3>मुख्य प्रकार</h3><ul><li>पाँच विकल्पों में से दी गई आकृति जैसी आकृति खोजना; घुमाना मान्य है, दर्पण-प्रतिबिंब अलग आकृति है।</li><li>चिह्नों के समूह की हूबहू प्रति खोजना।</li></ul>
 <h3>तरीका</h3><ul><li>एक खास पहचान चुनें (लंबी नोक, नुकीला कोना, काला बिंदु) और उसे घड़ी की दिशा में देखें।</li><li>दर्पण-प्रतिबिंब में घड़ी की दिशा का क्रम उल्टा हो जाता है — यही सबसे आम जाल है।</li><li>चिह्न समूह में पहले, बीच और आख़िरी चिह्न मिलाएँ, फिर बाकी।</li></ul>`)};
 let stTab='mem',demo=null,demoAns=null;
+function drawBook(){$('#bkT').textContent=T(B('Psycho Test Complete Guide','साइको टेस्ट संपूर्ण गाइड'));
+  $('#bkS').textContent=T(B('Full theory of all 5 tests in very simple language, solved examples with CBT-style figures, 264 practice questions with solutions and 1 full mock test.','पाँचों टेस्ट की पूरी थ्योरी बहुत आसान भाषा में, CBT जैसी आकृतियों के साथ हल किए गए उदाहरण, हल सहित 264 अभ्यास प्रश्न और 1 पूरा मॉक टेस्ट।'));
+  const bk=[['book-en.pdf','English Book','अंग्रेज़ी किताब','English','141','EN'],['book-hi.pdf','Hindi Book','हिंदी किताब','हिंदी','148','हि']];
+  $('#bkList').innerHTML=bk.map(([f,en,hi,lang,pg,ic])=>`<div class="card bkc"><div class="bkcov"><b>ALP</b><span>${ic}</span></div><div class="bki"><h3>${T(B(en,hi))}</h3><p class="small">${lang} · ${pg} ${T(B('pages','पेज'))} · PDF · ~2 MB</p>
+   <div class="row" style="margin-top:8px"><a class="btn" href="${f}" target="_blank" rel="noopener">${T(B('Open','खोलें'))}</a><a class="btn ghost" href="${f}" download>${T(B('Download','डाउनलोड'))}</a></div></div></div>`).join('');
+  $('#bkN').textContent=T(B('Tip: tap Download once — the book is saved in your phone (Downloads folder) and opens even without internet.','टिप: एक बार डाउनलोड दबाएँ — किताब आपके फ़ोन (Downloads फ़ोल्डर) में सेव हो जाएगी और बिना इंटरनेट भी खुलेगी।'))}
 function drawStudy(){$('#sTabs').innerHTML=SECS.map(s=>`<button class="chip${s.id==stTab?' on':''}" data-s="${s.id}">${esc(T(s.sh))}</button>`).join('');$('#sBody').innerHTML=T(TH[stTab]);
   if(!demo||demo.sec!=stTab){const S=secById(stTab);const l=2;if(S.sets){const st=pick(S.sets)(l);demo={sec:stTab,memo:st.memo,q:finalize(st.qs[0],l)}}else demo={sec:stTab,q:finalize(pick(S.gens)(l),l)};demoAns=null}
   const q=demo.q;$('#sDemo').innerHTML=`<h3 style="font-size:17px">${T(B('Try a sample question','एक नमूना प्रश्न हल करें'))}</h3>${demo.memo?`<p class="small">${esc(T(demo.memo.title))}</p><div class="fig">${T(demo.memo.html)}</div>`:''}<div class="qt" style="font-size:16px">${esc(T(q.q))}</div>${figHTML(q)}<div class="${q.oh?'figopts':''}">${optsHTML(q,demoAns,demoAns!=null)}</div>${demoAns!=null?`<div class="rv ${demoAns==q.a?'ok':'bad'}"><div class="x">${esc(T(q.x))}</div></div>`:''}<div class="row" style="margin-top:12px"><button class="btn ghost" id="newDemo">${T(B('Another question','दूसरा प्रश्न'))}</button></div>`}
