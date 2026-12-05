@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Vishal ALP Psycho – RRB ALP CBAT Psycho Test Mock Test App (Hindi & English)</title>
-<meta name="description" content="Vishal ALP Psycho – free RRB ALP CBAT psycho test mock test app. Memory, Following Directions, Depth Perception, Concentration and Perceptual Speed tests with real exam timer, easy to tough questions, Hindi & English, solutions and theory.">
+<meta name="description" content="Vishal ALP Psycho – free RRB ALP CBAT psycho test mock test app with 75,000 practice questions. Memory, Following Directions, Depth Perception, Concentration and Perceptual Speed tests – easy, moderate, tough and mixed levels, real exam timer, Hindi & English. Install free on Android.">
 <meta name="keywords" content="Vishal ALP Psycho, ALP psycho test, RRB ALP CBAT mock test, psycho test app, memory test, following directions test, depth perception test, concentration test, perceptual speed test, ALP psycho test Hindi">
 <meta name="author" content="Vishal Gond">
 <meta name="robots" content="index, follow">
@@ -183,12 +183,14 @@ pre.fmt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;
 <div class="chips" id="tSec"></div>
 <label class="lab" data-t="srcT"></label>
 <div class="chips" id="tSrc"></div>
-<label class="lab" data-t="level"></label>
-<div class="chips" id="tDiff"></div>
 <label class="lab" data-t="qCount"></label>
 <div class="chips" id="tN"></div>
+<input type="number" id="tNc" inputmode="numeric" min="1" style="margin-top:10px">
+<p class="small" id="tNh" style="margin-top:4px"></p>
+<div class="chips" id="tDiff" style="margin-top:10px"></div>
 <label class="lab" data-t="time"></label>
 <div class="chips" id="tTm"></div>
+<input type="number" id="tTmc" inputmode="numeric" min="1" style="margin-top:10px">
 <p class="small" id="tNote" style="margin-top:10px"></p>
 <div class="row" style="margin-top:12px"><button class="btn" id="tStart" data-t="start"></button></div>
 </div>
@@ -519,8 +521,17 @@ let PRAC=[],PMEM=[];
 function memoFromSpec(m){if(m.k=='pic')return{html:`<div class="mgrid">${m.s.map((x,i)=>`<div><div class="sy">${esc(x)}</div><div class="nu">${esc(m.n[i])}</div></div>`).join('')}</div>`,title:B('Remember each symbol with its number','हर चिह्न को उसकी संख्या के साथ याद रखें')};
   if(m.k=='train')return{html:B(table(m.st.map((s,i)=>[esc(m.t[i]),esc(s[0]),esc(m.p[i])]),['Train no.','Station','Platform']),table(m.st.map((s,i)=>[esc(m.t[i]),esc(s[1]),esc(m.p[i])]),['गाड़ी सं.','स्टेशन','प्लेटफ़ॉर्म'])),title:B('Remember the train chart','गाड़ी चार्ट याद रखें')};
   const g=Array.from({length:m.R},()=>Array(m.C).fill(''));m.c.forEach(([r,c,v])=>{if(g[r])g[r][c]=esc(v)});return{html:gridTable(g),title:B('Remember the position of each letter','हर अक्षर की जगह याद रखें')}}
-async function loadPractice(){try{const r=await fetch('practice.json');if(r.ok){const d=await r.json();PMEM=(Array.isArray(d.m)?d.m:[]).map((m,i)=>{try{const mm=memoFromSpec(m);return{memo:{...mm,sec:Math.min(90,Math.max(10,+m.sec||40)),id:'pm'+i},qs:m.q.map((x,j)=>({id:'pm'+i+'_'+j,lv:+x[0]||4,q:{en:String(x[1]),hi:String(x[2])},o:x[3].map(String),a:+x[4],x:{en:String(x[5]||''),hi:String(x[6]||x[5]||'')},custom:1,prac:1,big:/[^\x00-\x7F]/.test(String(x[3][0]))&&String(x[3][0]).length<=2?1:0}))}}catch(e){return null}}).filter(Boolean);
-      PRAC=(Array.isArray(d.q)?d.q:[]).filter(x=>Array.isArray(x)&&SECS.some(s=>s.id==x[0])&&Array.isArray(x[4])&&x[4][x[5]]!=null).map((x,i)=>({id:'p'+i,sec:x[0],lv:+x[1]||2,q:{en:String(x[2]),hi:String(x[3]||x[2])},o:x[4].map(String),a:+x[5],x:{en:String(x[6]||''),hi:String(x[7]||x[6]||'')},custom:1,prac:1,fig:x[8]&&Array.isArray(x[8].H)?isoSVG(x[8].H.map(r=>r.map(v=>Math.max(0,Math.min(9,+v||0)))),(x[8].L||[]).map(a=>({x:+a[0],y:+a[1],z:+a[2],t:String(a[3]).replace(/[^A-E]/g,'')}))):undefined}));refresh()}}catch(e){}}
+let PIDX=null;const PLOAD={},PDONE={};
+async function loadPractice(){try{const r=await fetch('practice-index.json',{cache:'no-cache'});if(r.ok){PIDX=await r.json();refresh()}}catch(e){}}
+function pcount(sec,d='mix'){const c=PIDX&&PIDX.c&&PIDX.c[sec];if(!c)return 0;return Object.entries(c).reduce((a,[l,v])=>a+(lvOk(+l,d)?(+v||0):0),0)}
+const ptotal=()=>SECS.reduce((a,s)=>a+pcount(s.id),0);
+function ensurePrac(sec){if(PDONE[sec])return Promise.resolve(true);if(!pcount(sec))return Promise.resolve(false);if(PLOAD[sec])return PLOAD[sec];
+  return PLOAD[sec]=fetch('practice-'+sec+'.json?v='+(PIDX.v||1)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(sec=='mem'){PMEM=(Array.isArray(d.m)?d.m:[]).map((m,i)=>{try{if(!Array.isArray(m.q))return null;return{_m:m,_i:i,get memo(){if(!this._mm){const mm=memoFromSpec(this._m);this._mm={...mm,sec:Math.min(90,Math.max(10,+this._m.sec||40)),id:'pm'+this._i}}return this._mm},qs:m.q.map((x,j)=>({id:'pm'+i+'_'+j,lv:+x[0]||4,q:{en:String(x[1]),hi:String(x[2])},o:x[3].map(String),a:+x[4],x:{en:String(x[5]||''),hi:String(x[6]||x[5]||'')},custom:1,prac:1,big:/[^\x00-\x7F]/.test(String(x[3][0]))&&String(x[3][0]).length<=2?1:0}))}}catch(e){return null}}).filter(Boolean)}
+    else{const add=(Array.isArray(d.q)?d.q:[]).filter(x=>Array.isArray(x)&&x[0]==sec&&Array.isArray(x[4])&&x[4][x[5]]!=null).map((x,i)=>{const o={id:'p'+sec+i,sec,lv:+x[1]||2,q:{en:String(x[2]),hi:String(x[3]||x[2])},o:x[4].map(String),a:+x[5],x:{en:String(x[6]||''),hi:String(x[7]||x[6]||'')},custom:1,prac:1};
+      if(x[8]&&Array.isArray(x[8].H)){const F=x[8];Object.defineProperty(o,'fig',{enumerable:true,configurable:true,get(){const v=isoSVG(F.H.map(r=>r.map(v=>Math.max(0,Math.min(9,+v||0)))),(F.L||[]).map(a=>({x:+a[0],y:+a[1],z:+a[2],t:String(a[3]).replace(/[^A-E]/g,'')})));Object.defineProperty(this,'fig',{value:v,enumerable:true,writable:true});return v}})}return o});
+      PRAC=PRAC.filter(q=>q.sec!=sec).concat(add)}
+    PDONE[sec]=1;return true}).catch(()=>{delete PLOAD[sec];return false})}
 const pracQ=sec=>sec=='mem'?PMEM.flatMap(s=>s.qs):PRAC.filter(q=>q.sec==sec);
 const custQ=(sec,l)=>DATA().questions.filter(q=>q.sec==sec&&(!l||q.lv==l)).map(q=>({q:q.q,o:q.o,a:q.a,x:q.x,img:q.img,custom:1,lv:q.lv,id:'c'+q.id}));
 
@@ -563,24 +574,35 @@ function refresh(){applyUI();
   $('#pdfList').innerHTML=pd.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><p><b>${esc(p.title)}</b></p><span class="btn" style="min-height:36px;padding:6px 12px">PDF</span></a>`).join('');
   $('#pattern').innerHTML=T(B(`<ul style="padding-left:18px;margin:4px 0"><li>5 test batteries — each has its own instructions and timer.</li><li>Memory test: a separate memorising time, then questions (picture cannot be seen again).</li><li>No negative marking — answer every question.</li><li>Minimum T-score of 42 in <b>each</b> battery; T-score is relative to all candidates.</li><li>Available in Hindi and English.</li></ul>`,`<ul style="padding-left:18px;margin:4px 0"><li>5 टेस्ट बैटरी — हर एक के अलग निर्देश और अलग टाइमर।</li><li>स्मृति टेस्ट: पहले याद करने का अलग समय, फिर प्रश्न (चित्र दोबारा नहीं दिखेगा)।</li><li>कोई नकारात्मक अंकन नहीं — हर प्रश्न का उत्तर दें।</li><li><b>हर</b> बैटरी में न्यूनतम T-score 42; T-score सभी उम्मीदवारों के सापेक्ष होता है।</li><li>हिंदी और अंग्रेज़ी दोनों में।</li></ul>`));
   drawTests();drawStudy();drawResults();
-  $('#dataInfo').textContent=`∞ + ${DATA().questions.length} PYQ + ${PRAC.length+PMEM.reduce((a,m)=>a+m.qs.length,0)} practice · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
+  $('#dataInfo').textContent=`∞ + ${DATA().questions.length} PYQ + ${ptotal()} practice · PDF ${DATA().pdfs.length}${dirty()?' · draft':''}`;
   if(!$('#adm').classList.contains('hide'))admDraw()}
 $('#nmSave').onclick=()=>{const v=$('#nm').value.trim();if(v.length<2)return;prof.nm=v;LS.set('prof',prof);refresh()};
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mock){tSel.sec=b.dataset.mock;applySecDefaults();go('tests')}if(b.dataset.study){stTab=b.dataset.study;go('study')}if(b.dataset.go)go(b.dataset.go)});
 
 // ---------- test setup ----------
 const tSel={sec:'mem',diff:'mix',n:24,min:8,only:'all'};
-function applySecDefaults(){if(tSel.sec=='full'){tSel.n=0;tSel.min=0;return}const s=secById(tSel.sec);tSel.n=s.q;tSel.min=s.min}
-function chipRow(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button class="chip${v==cur?' on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tSel[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(key=='sec')applySecDefaults();drawTests()}}
+function applySecDefaults(){tSel.nc=0;tSel.tc=0;if(tSel.sec=='full'){tSel.n=0;tSel.min=0;return}const s=secById(tSel.sec);tSel.n=s.q;tSel.min=s.min}
+function maxN(){const secs=tSel.sec=='full'?SECS.map(x=>x.id):[tSel.sec];const one=sec=>tSel.only=='prac'?pcount(sec,tSel.diff):tSel.only=='mine'?custQ(sec).filter(q=>lvOk(q.lv,tSel.diff)).length:5000;return Math.min(...secs.map(one))}
+function autoMin(){const s=secById(tSel.sec);if(!s||tSel.tc)return;tSel.min=Math.max(1,Math.ceil(tSel.n*s.min/s.q))}
+function chipRow(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button class="chip${v==cur?' on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tSel[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(key=='sec')applySecDefaults();if(key=='n'){tSel.nc=0;$('#tNc').value='';if(!tSel.tc&&tSel.min>15)tSel.min=secById(tSel.sec).min}if(key=='min'){tSel.tc=1;$('#tTmc').value=''}drawTests()}}
 function drawTests(){chipRow($('#tSec'),[['full',T(B('Full mock (all 5)','पूरा मॉक (पाँचों)'))],...SECS.map(s=>[s.id,T(s.sh)])],tSel.sec,'sec');
-  chipRow($('#tSrc'),[['all',T(B('All questions','सभी प्रश्न'))],['mine',T(B('Selected PYQ ★','चुनिंदा PYQ ★'))+` (${tSel.sec=='full'?DATA().questions.length:custQ(tSel.sec).length})`],['prac',T(B('Practice bank','प्रैक्टिस बैंक'))+` (${tSel.sec=='full'?PRAC.length+pracQ('mem').length:pracQ(tSel.sec).length})`]],tSel.only,'only');
+  chipRow($('#tSrc'),[['all',T(B('All questions','सभी प्रश्न'))],['mine',T(B('Selected PYQ ★','चुनिंदा PYQ ★'))+` (${tSel.sec=='full'?DATA().questions.length:custQ(tSel.sec).length})`],['prac',T(B('Practice bank','प्रैक्टिस बैंक'))+` (${tSel.sec=='full'?ptotal():pcount(tSel.sec)})`]],tSel.only,'only');
   if(tSel.diff=='3')tSel.diff='4';chipRow($('#tDiff'),[['1',lvName(1)],['2',lvName(2)],['4',lvName(4)],['mix',T(B('Mixed','मिश्रित'))]],tSel.diff,'diff');
-  const full=tSel.sec=='full';$('#tN').parentElement&&[$('#tN'),$('#tTm')].forEach(e=>{e.previousElementSibling.classList.toggle('hide',full);e.classList.toggle('hide',full)});
+  const full=tSel.sec=='full';$('#tN').classList.toggle('hide',full);[$('#tTm')].forEach(e=>{e.previousElementSibling.classList.toggle('hide',full);e.classList.toggle('hide',full)});$('#tTmc').classList.toggle('hide',full);
+  ['#tNc','#tNh'].forEach(k=>$(k).classList.remove('hide'));if(full){const mx=maxN();$('#tNc').max=mx||1;$('#tNc').placeholder=T(B('Questions in EACH section (blank = real exam)','हर सेक्शन में प्रश्न (खाली = असली परीक्षा जैसा)'));if(tSel.nc&&document.activeElement!=$('#tNc'))$('#tNc').value=tSel.n;if(!tSel.nc&&document.activeElement!=$('#tNc'))$('#tNc').value='';
+    $('#tNh').textContent=(tSel.nc?T(B(`${tSel.n} questions in each of the 5 sections · time set automatically.`,`पाँचों सेक्शन में ${tSel.n}-${tSel.n} प्रश्न · समय अपने-आप।`)):T(B('Type a number to give more questions in every section.','हर सेक्शन में ज़्यादा प्रश्न चाहिए तो संख्या लिखें।')))+' '+T(B(`Max ${mx} per section.`,`हर सेक्शन में अधिकतम ${mx}।`))}
+  if(!full){const mx=maxN();$('#tNc').max=mx||1;$('#tNc').placeholder=T(B('Or type any number, e.g. 50, 500, 5000','या कोई भी संख्या लिखें, जैसे 50, 500, 5000'));$('#tTmc').placeholder=T(B('Or type minutes (auto-filled)','या मिनट लिखें (अपने-आप भरता है)'));if(tSel.nc&&document.activeElement!=$('#tNc'))$('#tNc').value=tSel.n;if(document.activeElement!=$('#tTmc'))$('#tTmc').value=(tSel.nc||![3,5,6,8,10,12,15].includes(tSel.min))?tSel.min:'';
+    $('#tNh').textContent=tSel.only=='all'?T(B('Up to 5000 questions per test.','एक टेस्ट में 5000 तक प्रश्न।')):T(B(`${mx} questions available at this level.`,`इस स्तर पर ${mx} प्रश्न उपलब्ध हैं।`))}
   if(!full){chipRow($('#tN'),[10,20,24,30,40,50].map(v=>[v,v]),tSel.n,'n');chipRow($('#tTm'),[3,5,6,8,10,12,15].map(v=>[v,v]),tSel.min,'min')}
   $('#tNote').textContent=full?T(B('Real exam style: 5 sections one after another, each with instructions and its own timer. You cannot go back to a finished section.','असली परीक्षा जैसा: 5 सेक्शन एक के बाद एक, हर एक के निर्देश और अलग टाइमर। पूरा हुआ सेक्शन दोबारा नहीं खुलेगा।')):(secById(tSel.sec).sets?T(B('Memorising time is extra and the test timer pauses during it.','याद करने का समय अलग है, उस दौरान टेस्ट टाइमर रुका रहता है।')):'')}
-$('#tStart').onclick=()=>{const only=tSel.only=='all'?false:tSel.only;let cf=tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min,only})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min,only}];
-  if(only){const src=only=='prac'?pracQ:custQ;cf=cf.filter(c=>src(c.sec).length);if(!cf.length){$('#tNote').textContent=only=='prac'?T(B('Practice bank is still loading — open with internet once.','प्रैक्टिस बैंक लोड हो रहा है — एक बार इंटरनेट के साथ खोलें।')):T(B('No Selected PYQ in this section yet.','इस सेक्शन में अभी कोई चुनिंदा PYQ नहीं है।'));return}}
+$('#tStart').onclick=async()=>{const only=tSel.only=='all'?false:tSel.only,nOf=S=>tSel.nc?tSel.n:S.q,mOf=S=>tSel.nc?Math.max(1,Math.ceil(tSel.n*S.min/S.q)):S.min;
+  let cf=tSel.sec=='full'?SECS.map(S=>({sec:S.id,diff:tSel.diff,n:nOf(S),min:mOf(S),only})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min,only}];
+  if(only!='mine'){const need=cf.map(c=>c.sec).filter(x=>!PDONE[x]&&pcount(x));if(need.length){const btn=$('#tStart');btn.disabled=true;$('#tNote').textContent=T(B('Loading questions… (first time needs internet)','प्रश्न लोड हो रहे हैं… (पहली बार इंटरनेट चाहिए)'));await Promise.all(need.map(ensurePrac));btn.disabled=false;drawTests()}}
+  if(only){const src=only=='prac'?pracQ:custQ;cf=cf.filter(c=>src(c.sec).length);if(!cf.length){$('#tNote').textContent=only=='prac'?T(B('Could not load the practice bank — open once with internet.','प्रैक्टिस बैंक लोड नहीं हुआ — एक बार इंटरनेट के साथ खोलें।')):T(B('No Selected PYQ in this section yet.','इस सेक्शन में अभी कोई चुनिंदा PYQ नहीं है।'));return}}
   startRun(cf)};
+$('#tNc').oninput=()=>{let v=Math.floor(+$('#tNc').value);if(!v||v<1)return;const mx=maxN();if(mx&&v>mx){v=mx}tSel.n=v;tSel.nc=1;autoMin();drawTests()};
+$('#tNc').onchange=()=>{if(tSel.nc)$('#tNc').value=tSel.n};
+$('#tTmc').oninput=()=>{const v=Math.floor(+$('#tTmc').value);if(!v||v<1)return;tSel.min=Math.min(v,1500);tSel.tc=1;drawTests()};
 $('#fullBtn').onclick=()=>startRun(SECS.map(s=>({sec:s.id,diff:'mix',n:s.q,min:s.min})));
 
 // ---------- theory ----------
@@ -662,7 +684,7 @@ $('#next').onclick=()=>{const c=RUN.cur;if(c.i<c.list.length-1)gotoQ(c.i+1);else
 $('#clr').onclick=()=>{delete RUN.cur.ans[RUN.cur.i];drawQ()};
 $('#mark').onclick=()=>{const c=RUN.cur;c.mark.has(c.i)?c.mark.delete(c.i):c.mark.add(c.i);drawQ()};
 $('#subSec').onclick=()=>confirmSub();
-function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide')}const closeSheet=()=>$('#sheet').classList.add('hide');
+function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').classList.remove('hide')}let closeSheet=()=>$('#sheet').classList.add('hide');
 function confirmSub(){const c=RUN.cur,a=Object.keys(c.ans).length;sheet(`<h2>${T(B('Submit this section?','यह सेक्शन सबमिट करें?'))}</h2><div class="kv"><span>${T(B('Answered','उत्तर दिए'))}</span><b>${a}</b></div><div class="kv"><span>${T(B('Not answered','उत्तर नहीं दिए'))}</span><b>${c.list.length-a}</b></div><div class="row" style="margin-top:12px"><button class="btn ghost" id="shNo">${T(B('Back','वापस'))}</button><button class="btn red" id="shYes">${T(B('Submit','सबमिट'))}</button></div>`);
   $('#shNo').onclick=closeSheet;$('#shYes').onclick=()=>{closeSheet();endSection(false)}}
 $('#quit').onclick=()=>{sheet(`<h2>${T(B('Exit test?','टेस्ट छोड़ें?'))}</h2><p>${T(B('Answers of this test will not be saved.','इस टेस्ट के उत्तर सेव नहीं होंगे।'))}</p><div class="row"><button class="btn ghost" id="shNo">${T(B('Continue','जारी रखें'))}</button><button class="btn red" id="shYes">${T(B('Exit','छोड़ें'))}</button></div>`);$('#shNo').onclick=closeSheet;$('#shYes').onclick=()=>{closeSheet();stopTick();RUN=null;$('#exam').classList.add('hide');$('#shell').classList.remove('hide');go('home')}};
@@ -688,10 +710,10 @@ function showFinal(){const R=RUN.results,tot=R.reduce((a,r)=>a+r.n,0),ok=R.reduc
   drawSols('all');phase('xRes');
   $('#flt').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#flt .chip').forEach(x=>x.classList.toggle('on',x==b));drawSols(b.dataset.f)};
   $('#again').onclick=()=>{const c=RUN.cfgs;startRun(c)};$('#toHome').onclick=()=>{RUN=null;$('#exam').classList.add('hide');$('#shell').classList.remove('hide');go('results')}}
-function drawSols(f){let h='';RUN.results.forEach(r=>{h+=`<h3 style="margin-top:16px;font-size:17px">${esc(T(secById(r.sec).n))}</h3>`;const memoShown=new Set();
-  r.list.forEach((q,i)=>{const a=r.ans[i],st=a===undefined?'sk':a==q.a?'ok':'bad';if(f!='all'&&f!=st)return;let m='';if(q.memoRef&&!memoShown.has(q.memoRef.id)){memoShown.add(q.memoRef.id);m=`<details><summary class="small">${T(B('Show the memorised screen','याद करने वाली स्क्रीन देखें'))}</summary><div class="fig">${T(q.memoRef.html)}</div></details>`}
+function drawSols(f,lim=100){let h='',cnt=0,more=false;RUN.results.forEach(r=>{h+=`<h3 style="margin-top:16px;font-size:17px">${esc(T(secById(r.sec).n))}</h3>`;const memoShown=new Set();
+  r.list.forEach((q,i)=>{const a=r.ans[i],st=a===undefined?'sk':a==q.a?'ok':'bad';if(f!='all'&&f!=st)return;if(cnt>=lim){more=true;return}cnt++;let m='';if(q.memoRef&&!memoShown.has(q.memoRef.id)){memoShown.add(q.memoRef.id);m=`<details><summary class="small">${T(B('Show the memorised screen','याद करने वाली स्क्रीन देखें'))}</summary><div class="fig">${T(q.memoRef.html)}</div></details>`}
     h+=`<div class="rv ${st}">${m}<p><b>Q${i+1}.</b> ${esc(T(q.q))} <span class="tag">${lvName(q.lv)}</span></p>${figHTML(q)}<div class="${q.oh?'figopts':''}">${optsHTML(q,a,true)}</div>${a===undefined?`<p class="m">${T(B('Not answered','उत्तर नहीं दिया'))}</p>`:''}<div class="x">${esc(T(q.x))}</div></div>`})});
-  $('#sols').innerHTML=h||`<p class="small">—</p>`}
+  if(more)h+=`<div class="row" style="margin-top:12px"><button class="btn ghost" id="solMore">${T(B('Show 100 more','100 और दिखाएँ'))}</button></div>`;$('#sols').innerHTML=h||`<p class="small">—</p>`;if(more)$('#solMore').onclick=()=>drawSols(f,lim+100)}
 
 // ---------- results page ----------
 function drawResults(){$('#resList').innerHTML=hist.length?hist.map(h=>{const ok=h.secs.reduce((a,s)=>a+s.ok,0),n=h.secs.reduce((a,s)=>a+s.n,0);return `<div class="item"><div><p><b>${h.full?T(B('Full mock','पूरा मॉक')):esc(T(secById(h.secs[0].sec).n))}</b></p><p class="small">${esc(h.d)} · ${h.secs.map(s=>`${T(secById(s.sec).sh)} ${s.n?Math.round(s.ok/s.n*100):0}%`).join(' · ')}</p></div><b>${ok}/${n}</b></div>`}).join(''):`<p class="small">${T(B('No tests yet. Start a mock from Home.','अभी कोई टेस्ट नहीं। होम से मॉक शुरू करें।'))}</p>`}
@@ -708,7 +730,7 @@ function admDraw(){const d=DATA();$('#admState').innerHTML=!pubLoaded?'<b>Ruko:<
   if(admTab=='pub'){ghDraw()}if(admTab=='pub')$('#pubInfo').innerHTML=`Is file mein: <b>${d.questions.length}</b> sawal, <b>${d.pdfs.length}</b> PDF.${dirty()?'':' (Koi naya badlav nahi.)'}`}
 $('#admTabs').onclick=e=>{const b=e.target.closest('.chip');if(b){admTab=b.dataset.t2;admDraw()}};
 function route(){if(location.hash=='#admin'){$('#shell').classList.add('hide');$('#adm').classList.remove('hide');admDraw();scrollTo(0,0)}else if(!$('#adm').classList.contains('hide')){$('#adm').classList.add('hide');$('#shell').classList.remove('hide')}}
-addEventListener('hashchange',route);$('#admBack').onclick=()=>{history.replaceState(null,'',location.pathname);route();go('about')};
+addEventListener('hashchange',route);$('#admBack').onclick=()=>{if(history.state==null&&location.hash=='#admin'){history.back();setTimeout(()=>go('about'),60);return}history.replaceState({g:1},'',location.pathname);route();go('about')};
 $('#aImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);imgData=cv.toDataURL('image/jpeg',.72);$('#aImgP').innerHTML=`<img src="${imgData}" style="max-width:160px;border-radius:8px;margin-top:6px"> ${Math.round(imgData.length/1024)} KB`;URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
 $('#aAdd').onclick=()=>{const e=$('#aErr');e.style.color='';const o=[0,1,2,3,4].map(k=>$('#aO'+k).value.trim()).filter(Boolean),r=document.querySelector('input[name=aA]:checked');
   if(!$('#aQen').value.trim()&&!$('#aQhi').value.trim()){e.textContent='Sawal likho.';return}if(o.length<2){e.textContent='Kam se kam 2 options bharo.';return}if(!r||!$('#aO'+r.value).value.trim()){e.textContent='Sahi option ka gol dabao (bhare hue option pe).';return}
@@ -753,7 +775,22 @@ let rsArm=false;$('#pubReset').onclick=()=>{if(!rsArm){rsArm=true;$('#pubReset')
 
 // ---------- boot ----------
 addEventListener('beforeunload',e=>{if(RUN&&RUN.cur&&RUN.cur.ph!='done'){e.preventDefault();e.returnValue=''}});
-go('home');route();loadData();loadPractice();
+// ---------- Android back button (app-style) ----------
+let exitOpen=false;
+const armBack=()=>{if(!(history.state&&history.state.g))history.pushState({g:1},'',location.pathname+location.search+location.hash)};
+const inExam=()=>!$('#exam').classList.contains('hide');
+function exitAsk(){exitOpen=true;sheet(`<h2>${T(B('Exit the app?','ऐप से बाहर निकलें?'))}</h2><p class="small">${T(B('You can come back any time from your home screen.','आप कभी भी होम स्क्रीन से वापस आ सकते हैं।'))}</p><div class="row"><button class="btn ghost" id="exNo">${T(B('No','नहीं'))}</button><button class="btn red" id="exYes">${T(B('Yes, exit','हाँ, बाहर निकलें'))}</button></div><p class="small hide" id="exHint" style="margin-top:8px">${T(B('Press the phone Back button once more to close.','बंद करने के लिए फ़ोन का Back बटन एक बार और दबाएँ।'))}</p>`);
+  $('#exNo').onclick=()=>{exitOpen=false;closeSheet()};$('#exYes').onclick=()=>{try{window.close()}catch(e){}history.back();setTimeout(()=>{const h=$('#exHint');if(h)h.classList.remove('hide')},400)}}
+addEventListener('popstate',e=>{if(e.state&&e.state.g)return;if(location.hash=='#admin')return;
+  if(exitOpen){return}
+  if(!$('#sheet').classList.contains('hide')){if(inExam()&&RUN&&!RUN.cur&&$('#xRes').classList.contains('hide')){armBack();return}closeSheet();return}
+  if(!$('#adm').classList.contains('hide')){$('#admBack').click();armBack();return}
+  if(inExam()){if(RUN&&$('#xRes').classList.contains('hide')){$('#quit').click();armBack();return}
+    if($('#toHome'))$('#toHome').click();else{RUN=null;$('#exam').classList.add('hide');$('#shell').classList.remove('hide')}go('home');armBack();return}
+  if(page!='home'){go('home');armBack();return}
+  exitAsk()});
+{const cs=closeSheet;closeSheet=function(){cs();exitOpen=false;armBack()}}
+go('home');route();loadData();loadPractice();history.replaceState({b:1},'',location.href);armBack();
 setTimeout(()=>{const s=$('#splash');s.style.opacity=0;setTimeout(()=>s.remove(),400)},900);
 }
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
