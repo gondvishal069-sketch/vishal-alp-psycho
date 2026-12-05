@@ -181,6 +181,8 @@ pre.fmt{background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;
 <h2 data-t="setT"></h2>
 <label class="lab" data-t="whichSec"></label>
 <div class="chips" id="tSec"></div>
+<label class="lab" data-t="srcT"></label>
+<div class="chips" id="tSrc"></div>
 <label class="lab" data-t="level"></label>
 <div class="chips" id="tDiff"></div>
 <label class="lab" data-t="qCount"></label>
@@ -372,7 +374,7 @@ fullBtn:B('Start full mock (5 sections)','पूरा मॉक टेस्ट
 nameT:B('Your name (for scorecard)','आपका नाम (स्कोरकार्ड के लिए)'),save:B('Save','सेव करें'),
 secHead:B('Test batteries','टेस्ट बैटरी'),pdfT:B('PDF papers','PDF पेपर'),patT:B('Exam pattern','परीक्षा पैटर्न'),
 setT:B('Create mock test','मॉक टेस्ट बनाएँ'),whichSec:B('Section','सेक्शन'),level:B('Level','स्तर'),qCount:B('Questions','प्रश्न'),time:B('Time (minutes)','समय (मिनट)'),start:B('Start test','टेस्ट शुरू करें'),
-resT:B('My results','मेरे परिणाम'),nHome:B('Home','होम'),nTest:B('Mock','मॉक'),nStudy:B('Study','पढ़ाई'),nRes:B('Results','परिणाम'),nMore:B('More','अधिक'),
+resT:B('My results','मेरे परिणाम'),srcT:B('Questions from','प्रश्न कहाँ से'),nHome:B('Home','होम'),nTest:B('Mock','मॉक'),nStudy:B('Study','पढ़ाई'),nRes:B('Results','परिणाम'),nMore:B('More','अधिक'),
 aboutP:B('Practice app for the RRB ALP Computer Based Aptitude Test (psycho test).','RRB ALP कंप्यूटर आधारित एप्टीट्यूड टेस्ट (साइको टेस्ट) की प्रैक्टिस ऐप।'),
 installT:B('Install','इंस्टॉल'),installP:B('Chrome ⋮ menu → Install app. Works offline after first open.','Chrome ⋮ मेनू → Install app. एक बार खुलने के बाद बिना इंटरनेट के भी चलता है।'),
 dataT:B('Question bank','प्रश्न बैंक'),
@@ -514,7 +516,8 @@ function levelSeq(diff,n){if(diff=='mix'){const a=[];for(let i=0;i<n;i++)a.push(
 function finalize(q,l,extra){const n=q.o.length;let ord=shuf(Array.from({length:n},(_,i)=>i));
   if(q.fixedOrder){const want=q.fixedOrder.map(fo=>q.o.findIndex(o=>o.en==fo.en));ord=want}
   return{...q,a:q.a??0,lv:q.lv||l,ord,...extra}}
-function buildSec(sec,diff,n){const S=secById(sec),lvls=levelSeq(diff,n),out=[];
+function buildSec(sec,diff,n,only){if(only){let c=shuf(custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));if(diff!='mix'){const f=c.filter(q=>q.lv==+diff);if(f.length)c=f}else c=c.slice(0,n).sort((a,b)=>a.lv-b.lv);return c.slice(0,n).map(q=>finalize(q,q.lv))}
+  const S=secById(sec),lvls=levelSeq(diff,n),out=[];
   const cust=shuf(custQ(sec)).sort((a,b)=>seen.has(a.id)-seen.has(b.id));let ci=0;
   if(S.sets){let i=0,setNo=0;while(out.length<n&&i<200){i++;const l=lvls[Math.min(out.length,n-1)];const st=S.sets[setNo%S.sets.length](l);setNo++;const memoId='m'+uid();
       st.qs.slice(0,n-out.length).forEach((q,k)=>out.push(finalize(q,l,{memo:k==0?{...st.memo,id:memoId}:null,memoRef:{...st.memo,id:memoId}})))}
@@ -539,7 +542,7 @@ function refresh(){applyUI();
   $('#pageT').textContent=page=='home'?'Vishal ALP Psycho':T({tests:UI.nTest,study:UI.nStudy,results:UI.nRes,about:UI.nMore}[page]);
   $('#nameCard').classList.toggle('hide',!!prof.nm);$('#nm').placeholder=T(B('e.g. Vishal Gond','जैसे: विशाल गोंड'));
   if(prof.nm)$('.hero h2').textContent=T(B('Hi ','नमस्ते '))+prof.nm.split(' ')[0];
-  $('#tiles').innerHTML=SECS.map((s,i)=>`<div class="tile"><div class="ic">${s.ic}</div><b>${i+1}. ${esc(T(s.n))}</b><small>${s.q} ${T(B('Q','प्रश्न'))} · ${s.min} ${T(B('min','मिनट'))}${s.sets?' + '+T(B('memorise','याद करना')):''}</small><div class="acts"><button data-mock="${s.id}">${T(B('Mock','मॉक'))}</button><button data-study="${s.id}">${T(B('Study','पढ़ाई'))}</button></div></div>`).join('')+
+  $('#tiles').innerHTML=SECS.map((s,i)=>`<div class="tile"><div class="ic">${s.ic}</div><b>${i+1}. ${esc(T(s.n))}</b><small>${s.q} ${T(B('Q','प्रश्न'))} · ${s.min} ${T(B('min','मिनट'))}${s.sets?' + '+T(B('memorise','याद करना')):''}${custQ(s.id).length?` · ★ ${custQ(s.id).length}`:''}</small><div class="acts"><button data-mock="${s.id}">${T(B('Mock','मॉक'))}</button><button data-study="${s.id}">${T(B('Study','पढ़ाई'))}</button></div></div>`).join('')+
     `<div class="tile" style="background:var(--pri2);border-color:transparent"><div class="ic" style="background:var(--pri);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg></div><b>${T(B('Custom test','अपना टेस्ट'))}</b><small>${T(B('Pick section, level, time','सेक्शन, स्तर, समय चुनें'))}</small><div class="acts"><button data-go="tests">${T(B('Create','बनाएँ'))}</button></div></div>`;
   const pd=DATA().pdfs;$('#pdfBox').classList.toggle('hide',!pd.length);
   $('#pdfList').innerHTML=pd.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><p><b>${esc(p.title)}</b></p><span class="btn" style="min-height:36px;padding:6px 12px">PDF</span></a>`).join('');
@@ -551,15 +554,18 @@ $('#nmSave').onclick=()=>{const v=$('#nm').value.trim();if(v.length<2)return;pro
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mock){tSel.sec=b.dataset.mock;applySecDefaults();go('tests')}if(b.dataset.study){stTab=b.dataset.study;go('study')}if(b.dataset.go)go(b.dataset.go)});
 
 // ---------- test setup ----------
-const tSel={sec:'mem',diff:'mix',n:24,min:8};
+const tSel={sec:'mem',diff:'mix',n:24,min:8,only:'all'};
 function applySecDefaults(){if(tSel.sec=='full'){tSel.n=0;tSel.min=0;return}const s=secById(tSel.sec);tSel.n=s.q;tSel.min=s.min}
 function chipRow(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button class="chip${v==cur?' on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tSel[key]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(key=='sec')applySecDefaults();drawTests()}}
 function drawTests(){chipRow($('#tSec'),[['full',T(B('Full mock (all 5)','पूरा मॉक (पाँचों)'))],...SECS.map(s=>[s.id,T(s.sh)])],tSel.sec,'sec');
+  chipRow($('#tSrc'),[['all',T(B('All (auto + mine)','सब (ऑटो + मेरे)'))],['mine',T(B('Only my questions ★','सिर्फ़ मेरे प्रश्न ★'))+` (${tSel.sec=='full'?DATA().questions.length:custQ(tSel.sec).length})`]],tSel.only,'only');
   chipRow($('#tDiff'),[['mix',T(B('Easy → Tough','आसान → कठिन'))],['1',lvName(1)],['2',lvName(2)],['3',lvName(3)]],tSel.diff,'diff');
   const full=tSel.sec=='full';$('#tN').parentElement&&[$('#tN'),$('#tTm')].forEach(e=>{e.previousElementSibling.classList.toggle('hide',full);e.classList.toggle('hide',full)});
   if(!full){chipRow($('#tN'),[10,20,24,30,40,50].map(v=>[v,v]),tSel.n,'n');chipRow($('#tTm'),[3,5,6,8,10,12,15].map(v=>[v,v]),tSel.min,'min')}
   $('#tNote').textContent=full?T(B('Real exam style: 5 sections one after another, each with instructions and its own timer. You cannot go back to a finished section.','असली परीक्षा जैसा: 5 सेक्शन एक के बाद एक, हर एक के निर्देश और अलग टाइमर। पूरा हुआ सेक्शन दोबारा नहीं खुलेगा।')):(secById(tSel.sec).sets?T(B('Memorising time is extra and the test timer pauses during it.','याद करने का समय अलग है, उस दौरान टेस्ट टाइमर रुका रहता है।')):'')}
-$('#tStart').onclick=()=>startRun(tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min}]);
+$('#tStart').onclick=()=>{const only=tSel.only=='mine';let cf=tSel.sec=='full'?SECS.map(s=>({sec:s.id,diff:tSel.diff,n:s.q,min:s.min,only})):[{sec:tSel.sec,diff:tSel.diff,n:tSel.n,min:tSel.min,only}];
+  if(only){cf=cf.filter(c=>custQ(c.sec).length);if(!cf.length){$('#tNote').textContent=T(B('You have not added any questions in this section yet (Admin → add → Publish).','इस सेक्शन में अभी आपका कोई प्रश्न नहीं है (Admin → जोड़ें → Publish)।'));return}}
+  startRun(cf)};
 $('#fullBtn').onclick=()=>startRun(SECS.map(s=>({sec:s.id,diff:'mix',n:s.q,min:s.min})));
 
 // ---------- theory ----------
@@ -613,7 +619,7 @@ function optsHTML(q,chosen,reveal){const L5='ABCDE';return q.ord.map((oi,k)=>{le
 let RUN=null,tick=null,last=0;
 function startRun(cfgs){if(!prof.nm){go('home');$('#nm').focus();return}RUN={cfgs,idx:0,results:[],t0:Date.now(),full:cfgs.length>1};$('#shell').classList.add('hide');$('#exam').classList.remove('hide');openSection()}
 function phase(p){['xInst','xMemo','xQ','xRes'].forEach(id=>$('#'+id).classList.toggle('hide',id!=p));scrollTo(0,0)}
-function openSection(){const c=RUN.cfgs[RUN.idx],S=secById(c.sec);RUN.cur={...c,list:buildSec(c.sec,c.diff,c.n),i:0,ans:{},mark:new Set(),vis:new Set(),left:c.min*60,shown:new Set(),ph:'inst',instLeft:RUN.full?120:60};
+function openSection(){const c=RUN.cfgs[RUN.idx],S=secById(c.sec);RUN.cur={...c,list:buildSec(c.sec,c.diff,c.n,c.only),i:0,ans:{},mark:new Set(),vis:new Set(),left:c.min*60,shown:new Set(),ph:'inst',instLeft:RUN.full?120:60};
   $('#xT').textContent=`${RUN.full?`${RUN.idx+1}/5 · `:''}${T(S.n)}`;drawInst();phase('xInst');startTick()}
 function drawInst(){const c=RUN.cur,S=secById(c.sec);
   $('#xInst').innerHTML=`<h2>${T(B('Instructions','निर्देश'))} — ${esc(T(S.n))}</h2>
